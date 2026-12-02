@@ -2,8 +2,8 @@
 
 Jogo educativo em alemão para Medienkompetenz, 3. e 4. Klasse. A cidade cresce com casas, fazendas, serviços, energia e transporte. Pontos, estrelas, desbloqueios e convites curtos permitem discutir em sala: **Warum fällt das Aufhören manchmal schwer?**
 
-- Jogo: https://baue-dein-dorf-lernstadt.eucidio-fape-7543.chatgpt.site/jogar
-- Administração: https://baue-dein-dorf-lernstadt.eucidio-fape-7543.chatgpt.site/administracao
+- Jogo: `/jogar` no endereço da sua hospedagem.
+- Administração: `/administracao` no mesmo serviço, com acesso administrativo separado.
 - Código: https://github.com/eucidioarruda/medienkompetenz-spiel
 
 A hospedagem de demonstração foi criada como **prévia privada do proprietário**. Publicar o código no GitHub não altera quem pode acessar o jogo. O banco com jogadores, cidades e credenciais não faz parte deste repositório.
@@ -53,7 +53,7 @@ Comida é um estoque próprio. O consumo cresce com a população. Não há mort
 
 ## Fazendas, trabalho e serviços
 
-O Bauernhof ocupa 4×4 células. Animais aparecem automaticamente na propriedade; não são construídos individualmente. As plantações passam por estágios de crescimento e alternam **milho → soja → tomate**. Uma fazenda conectada à rua e com energia entrega 120 alimentos a cada três ciclos. A rotação agrícola é intencionalmente simplificada e acelerada.
+O Bauernhof ocupa 4×4 células. Animais aparecem automaticamente na propriedade; não são construídos individualmente. As plantações passam por estágios de crescimento e alternam **milho → soja → tomate**. Uma fazenda conectada à rua, com energia e vagas preenchidas entrega 120 alimentos a cada três ciclos; vagas vazias reduzem a colheita proporcionalmente. A rotação agrícola é intencionalmente simplificada e acelerada.
 
 Fazendas, comércio, fábricas, empresas de tecnologia e serviços oferecem vagas. Aproximadamente metade da população integra a força de trabalho simulada. Escolas e oficinas de formação aumentam a qualificação ao longo dos ciclos. Vagas qualificadas não são preenchidas sem pessoas formadas.
 
@@ -94,7 +94,7 @@ O painel mantém a próxima recompensa visível. Mascotes próprios — um fazen
 
 Prazos por dificuldade variam de 90 a 360 segundos; podem ser desligados pelo professor. A primeira expiração pode interromper a construção e oferecer continuação com pontos dobrados na próxima missão. A primeira tentativa de sair também pode usar essa oferta, mas o limite é compartilhado: **no máximo uma oferta experimental por sessão**, sem contagem regressiva no convite, ameaça de perda ou opções de saída escondidas.
 
-O professor configura 10, 15, 20, 40 ou 60 minutos e pode encerrar todos os jogos pelo painel. O fim da aula tem prioridade e abre a reflexão, sem oferta. Uma nova aula reinicia relógios e preserva as cidades. Os clientes recebem essa alteração em até cinco segundos, enquanto conectados.
+O professor configura 10, 15, 20, 40 ou 60 minutos e pode encerrar todos os jogos pelo painel. O fim da aula tem prioridade e abre a reflexão, sem oferta. Uma nova aula reinicia relógios e preserva as cidades. Os clientes recebem essa alteração em aproximadamente cinco segundos, enquanto a página está ativa e conectada.
 
 A reflexão usa cinco perguntas curtas e respostas com ícones, permite pular tudo e não salva nem classifica respostas individuais. O tempo fica pausado em diálogos e com a página oculta; não há progressão offline.
 
@@ -131,14 +131,14 @@ pnpm test
 pnpm run build
 ```
 
-Prévia local: configure `.env` com os nomes descritos em `.env.example`, gere um hash PBKDF2-SHA256 no formato aceito pelo servidor e abra dois terminais:
+Prévia local: configure `.env` com `ADMIN_USERNAME`, `ADMIN_EMAIL` e os demais nomes descritos em `.env.example`, gere um hash PBKDF2-SHA256 no formato aceito pelo servidor e abra dois terminais:
 
 ```sh
 pnpm run server
 pnpm dev
 ```
 
-Interface: `http://127.0.0.1:5176`. O serviço central local usa SQLite em `.data/cities.sqlite`, ignorado pelo Git. A hospedagem usa D1; bases local e online são independentes.
+Interface: `http://127.0.0.1:5176`. O serviço central local usa SQLite em `.data/cities.sqlite`, ignorado pelo Git. A hospedagem usa D1; bases local e online são independentes. O arquivo real `.openai/hosting.json` permanece fora da exportação pública; use `.openai/hosting.example.json` como modelo para sua própria conta.
 
 - `src/city.ts`: estado, ocupação, economia, população, transportes e progressão.
 - `src/world.ts`: renderização, profundidade, câmera, gestos e animações.
@@ -148,7 +148,7 @@ Interface: `http://127.0.0.1:5176`. O serviço central local usa SQLite em `.dat
 - `drizzle/`: migração SQL de esquema, sem usuários ou dados reais.
 - `scripts/build-worker.mjs`: empacotamento do jogo e servidor para a hospedagem.
 
-Esta versão precisa de servidor; GitHub Pages isoladamente não fornece o banco ou a autenticação. O fluxo do GitHub valida testes e compilação. O endereço do jogo usa a hospedagem indicada acima.
+Esta versão precisa de servidor; GitHub Pages isoladamente não fornece o banco ou a autenticação. O fluxo do GitHub valida testes e compilação. O endereço privado da prévia é fornecido diretamente ao proprietário. Configure sua própria hospedagem para uma implantação independente.
 
 ## Validação e limites
 
@@ -167,6 +167,6 @@ Os resultados locais ficam em `evidence/testes-v3.txt`. Os testes incluem as ver
 
 Foi verificado na hospedagem real: serviço respondendo, cidade gravada e reaberta em uma segunda sessão, e nome recuperável no painel administrativo. A conta fictícia `Vorschau-Stadt` foi usada nesse teste, sem dados de estudantes. Dados do banco e credenciais não são publicados no GitHub.
 
-O navegador foi usado para conferir construção imediata, fazenda, animais automáticos, crescimento de moradores, escola liberada, painel administrativo e rotação da vista. As imagens mais recentes e o relatório de execução acompanham o código.
+O navegador foi usado para conferir construção imediata, fazenda, animais automáticos, crescimento de moradores, escola liberada, painel administrativo e rotação da vista. O relatório de execução acompanha o código. As capturas da prévia são mantidas localmente e não são publicadas no GitHub. Foram conferidos os ângulos de 0°, 90°, 180° e 270°, a construção após girar a vista e a centralização após uma rotação. A centralização redesenha terreno e edifícios no novo ângulo para evitar deslocamentos de camadas.
 
 Limites atuais: Safari/iPad físico, pinça real, carga de uma turma inteira, sessão contínua de uma hora e aparelhos antigos ainda precisam de ensaio. A calibração é inicial e deve ser ajustada em uso piloto; não se garante um tempo de atenção. O modelo econômico é uma simplificação educativa, sem filas individuais completas de passageiros ou simulação de cada morador. O servidor valida estrutura, sessão e revisão dos salvamentos; não é um sistema competitivo com validação autoritativa de cada ação. A resposta de reflexão não é coletada.

@@ -1,0 +1,11 @@
+import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {dirname} from 'node:path';
+const require=createRequire(import.meta.url);
+const {build}=require(require.resolve('esbuild',{paths:[dirname(require.resolve('vite/package.json'))]}));
+const assets=await readdir('dist/assets');let html=await readFile('dist/index.html','utf8');const js=await readFile('dist/assets/'+assets.find(n=>n.endsWith('.js')),'utf8'),css=await readFile('dist/assets/'+assets.find(n=>n.endsWith('.css')),'utf8');
+html=html.replace(/<script[^>]+src="[^"]+"[^>]*><\/script>/,'').replace(/<link[^>]+rel="stylesheet"[^>]*>/,'').replace('</head>',()=>`<style>${css}</style></head>`).replace('</body>',()=>`<script type="module">${js.replace(/<\/script/gi,'<\\/script')}</script></body>`);
+await mkdir('.data',{recursive:true});await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});
+const entry=`import {api} from '../server/api.ts';const HTML=${JSON.stringify(html)};export default {async fetch(request,env){const url=new URL(request.url);if(url.pathname.startsWith('/api/'))return api(request,env);return new Response(HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com; base-uri 'self'; form-action 'self'"}})}};`;
+await writeFile('.data/worker-entry.ts',entry);await build({entryPoints:['.data/worker-entry.ts'],bundle:true,format:'esm',platform:'neutral',target:'es2022',minify:true,outfile:'dist/server/index.js'});await writeFile('dist/.openai/hosting.json',await readFile('.openai/hosting.json').catch(()=>readFile('.openai/hosting.example.json')));
+console.log('Cloud worker and embedded game built.');

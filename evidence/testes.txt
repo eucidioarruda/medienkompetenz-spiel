@@ -1,0 +1,13 @@
+✔ limits and occupancy reject invalid construction (0.494417ms)
+✔ mission requires a real house and awards exactly once across reloads (0.136333ms)
+✔ save roundtrip and malformed saves (0.498583ms)
+✔ moving ignores itself but rejects other objects (0.047292ms)
+✔ isometric inverse returns every cell center (0.4245ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.640333

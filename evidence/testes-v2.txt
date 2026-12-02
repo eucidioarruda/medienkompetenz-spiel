@@ -1,0 +1,30 @@
+✔ expanded terrain has 576 cells and rejects occupied/out-of-bounds/fractional cells (0.447291ms)
+✔ real placement rejects locked houses and occupied cells (0.088875ms)
+✔ first phase requires a real house and unlocks cottage/plants only after reward (0.436666ms)
+✔ starter trees do not complete garden; three new plants do (0.081625ms)
+✔ connected roads require a continuous orthogonal component touching two distinct houses (0.1695ms)
+✔ diagonal contact does not connect houses; one house is insufficient (0.067084ms)
+✔ farm needs a stable and two animals near the same stable (0.108208ms)
+✔ complete all five phases through actual unlocked placements; no repeat rewards (0.450792ms)
+✔ bonus doubles the next real mission only when explicitly passed (0.12075ms)
+✔ legacy save migrates without moving houses or losing first reward (0.079042ms)
+✔ legacy uncompleted village remains at first phase (0.04675ms)
+✔ save rejects malformed data, reward tampering, duplicate occupancy and unknown objects (0.093041ms)
+✔ movement ignores itself but not another object; clones do not share arrays (0.053542ms)
+✔ isometric inverse returns every cell center of enlarged map (0.296625ms)
+✔ pedestrian walk stays on adjacent road cells and returns to its start (0.103375ms)
+✔ continued building promises and grants points, a star and a real new color every four placements (0.15875ms)
+✔ creative reward counters reject malformed saved totals (0.039292ms)
+✔ all three extra palette colors unlock in order and subsequent promises still grant real points (0.128875ms)
+✔ removing a house subtracts 100 points and undo restores both points and house (0.100083ms)
+✔ house removal never goes negative; other objects do not cost points (0.052959ms)
+✔ undo preserves earned rewards without repeating them and accounts for demolition separately (0.052208ms)
+✔ harder tasks receive longer limits and paused tasks do not consume time (0.065042ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.369417
