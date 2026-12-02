@@ -16,7 +16,7 @@ O jogo de demonstração está público por escolha do proprietário; a administ
 - Câmera com rotação de 360°, controlada por botões ou controle de ângulo. O terreno e as posições são reprojetados e os prédios permanecem em pé; é uma renderização 2,5D, sem motor 3D.
 - Casas com fundações no terreno, fachadas e entradas orientadas automaticamente para ruas adjacentes. A orientação é revista ao construir ou mover vias e edifícios.
 - Remoção pela ferramenta de trator: casas perdem até 100 pontos; outros objetos, até 10, sem ficar negativo. Desfazer restaura a remoção e os pontos; desfazer uma construção devolve seu custo de energia. Desbloqueios conquistados permanecem.
-- Desenhos originais feitos em código: fachadas, telhados, janelas, escolas, veículos, personagens, animais, parques e equipamentos de brincar. Crianças animadas usam o escorregador e o balanço e brincam no Spielplatz.
+- Desenhos originais feitos em código: fachadas, telhados, janelas, escolas, veículos, personagens, animais, parques e equipamentos de brincar. Crianças pequenas brincam no Spielplatz e no pátio da escola com percursos variados. Pessoas e animais se movimentam mais depressa, com pausas e mudanças de direção.
 - Ordenação por profundidade entre edifícios e atores móveis. Sem paleta manual de cores das casas.
 
 | Habitação | Células | Capacidade |
@@ -94,7 +94,7 @@ O painel mantém a próxima recompensa visível. Mascotes próprios — um fazen
 
 Prazos por dificuldade variam de 90 a 360 segundos; podem ser desligados pelo professor. A primeira expiração pode interromper a construção e oferecer continuação com pontos dobrados na próxima missão. A primeira tentativa de sair também pode usar essa oferta, mas o limite é compartilhado: **no máximo uma oferta experimental por sessão**, sem contagem regressiva no convite, ameaça de perda ou opções de saída escondidas.
 
-O professor configura 10, 15, 20, 40 ou 60 minutos e escolhe o que acontece ao atingir esse tempo: pausar (padrão) ou encerrar e abrir a reflexão. A pausa automática congela a cidade e o relógio, preserva a tarefa e permite continuar a mesma cidade com um novo período da duração configurada. O painel também oferece Pausar para todos, Retomar atividade e Encerrar para todos. A pausa coletiva só é liberada pelo professor; retomar preserva o tempo já usado. Encerrar abre a reflexão sem oferta de recompensa. Uma nova aula reinicia relógios e preserva as cidades. Os clientes recebem alterações em aproximadamente cinco segundos, enquanto a página está ativa e conectada.
+O professor configura 10, 15, 20, 30, 40, 45, 60, 90 ou 120 minutos e escolhe o que acontece ao atingir esse tempo: pausar (padrão) ou encerrar e abrir a reflexão. A pausa automática congela a cidade e o relógio, preserva a tarefa e permite continuar a mesma cidade com um novo período da duração configurada. O painel também oferece Pausar para todos, Retomar atividade e Encerrar para todos. A pausa coletiva só é liberada pelo professor; retomar preserva o tempo já usado. Encerrar abre a reflexão sem oferta de recompensa. Uma nova aula reinicia relógios e preserva as cidades. Os clientes recebem alterações em aproximadamente cinco segundos, enquanto a página está ativa e conectada.
 
 A reflexão usa cinco perguntas curtas e respostas com ícones, permite pular tudo e não salva nem classifica respostas individuais. O tempo fica pausado em diálogos e com a página oculta; não há progressão offline.
 
@@ -150,9 +150,23 @@ Interface: `http://127.0.0.1:5176`. O serviço central local usa SQLite em `.dat
 
 Esta versão precisa de servidor; GitHub Pages isoladamente não fornece o banco ou a autenticação. O fluxo do GitHub valida testes e compilação. O endereço da demonstração é fornecido pelo proprietário. Configure sua própria hospedagem para uma implantação independente.
 
+## Ajustes de jogabilidade
+
+O jogo e toda a administração usam alemão, incluindo recuperação de acesso, estados e mensagens. O nome na partida mostra somente os três primeiros caracteres; o nome completo permanece como chave para reabrir a cidade e pode ser recuperado na administração protegida.
+
+Casas têm volumes recuados, telhados de duas águas, entradas cobertas, chaminés e pequenos jardins. A escola mantém seu terreno de 3×2 células, com um pátio lateral, brinquedos e crianças. O centro de saúde é liberado com a escola aos 100 moradores. O hospital, com fachada azul envidraçada e símbolo vermelho, é liberado a partir de 1.001 moradores; serviços de saúde com acesso viário e funcionários melhoram a cobertura e a satisfação.
+
+Carros são menores; ônibus amarelos são maiores, e bondes vermelhos são ainda mais longos. O terminal de ônibus usa as mesmas 2×2 células, agora com pátio aberto, duas baias, abrigo e trajetos que entram no terminal e param nas plataformas e nas paradas. A capacidade permanece em 50 pessoas por ônibus e 100 por bonde. Gleis pode ser colocado sobre asfalto ou estrada de terra.
+
+Ruas, trilhos e cabos mostram uma prévia durante o gesto. Só são construídos ao soltar; uma rota bloqueada ou sem orçamento é rejeitada inteira. Um gesto é uma ação para desfazer. A Doppelstraße tem duas células de largura e desbloqueia depois de 800 moradores. Ela exige espaço livre; não apaga casas ou substitui ruas automaticamente.
+
+O Wasserturm substitui a cerca no catálogo. Cercas já salvas tornam-se torres de água na mesma célula, preservando o restante da cidade. Stromleitung pode passar sobre terrenos e construções; uma cadeia contínua desde um gerador até uma casa abastece os postes pequenos e a iluminação de sua rede viária. A reserva única de Stadtenergie continua responsável pela economia; o traçado elétrico acrescenta conexão e iluminação, sem transformar dinheiro em uma segunda moeda. O Wasserturm não introduz uma simulação de tubulações.
+
+Ao congelar pelo professor ou pelo tempo, o cliente solicita salvamento imediato e informa se foi concluído ou se houve falha. A aula continua com o tempo escolhido pelo professor, até 120 minutos. Alterações coletivas são recebidas em aproximadamente cinco segundos por páginas ativas e conectadas.
+
 ## Validação e limites
 
-A suíte atual tem 52 testes aprovados, incluindo limite com pausa ou encerramento e controles separados de pausa e retomada. Os resultados da versão anterior ficam em `evidence/testes-v3.txt`. Os testes incluem as versões anteriores e novas verificações de:
+A suíte atual tem 61 testes aprovados, incluindo limite com pausa ou encerramento e controles separados de pausa e retomada. A execução atual está em `evidence/testes-jogabilidade.txt`; os resultados anteriores ficam em `evidence/testes-v3.txt`. Os testes incluem as versões anteriores e novas verificações de:
 
 - ocupação e rotação de construções com múltiplas células;
 - capacidades 40/100/150/300 e desbloqueios por população;
