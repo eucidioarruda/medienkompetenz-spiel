@@ -6,7 +6,7 @@ Jogo educativo em alemão para Medienkompetenz, 3. e 4. Klasse. A cidade cresce 
 - Administração: `/administracao` no mesmo serviço, com acesso administrativo separado.
 - Código: https://github.com/eucidioarruda/medienkompetenz-spiel
 
-A hospedagem de demonstração foi criada como **prévia privada do proprietário**. Publicar o código no GitHub não altera quem pode acessar o jogo. O banco com jogadores, cidades e credenciais não faz parte deste repositório.
+O jogo de demonstração está público por escolha do proprietário; a administração exige senha. A visibilidade do código no GitHub e o acesso à hospedagem são configurações separadas. O banco com jogadores, cidades e credenciais não faz parte deste repositório.
 
 ## Construção e visual
 
@@ -94,7 +94,7 @@ O painel mantém a próxima recompensa visível. Mascotes próprios — um fazen
 
 Prazos por dificuldade variam de 90 a 360 segundos; podem ser desligados pelo professor. A primeira expiração pode interromper a construção e oferecer continuação com pontos dobrados na próxima missão. A primeira tentativa de sair também pode usar essa oferta, mas o limite é compartilhado: **no máximo uma oferta experimental por sessão**, sem contagem regressiva no convite, ameaça de perda ou opções de saída escondidas.
 
-O professor configura 10, 15, 20, 40 ou 60 minutos e pode encerrar todos os jogos pelo painel. O fim da aula tem prioridade e abre a reflexão, sem oferta. Uma nova aula reinicia relógios e preserva as cidades. Os clientes recebem essa alteração em aproximadamente cinco segundos, enquanto a página está ativa e conectada.
+O professor configura 10, 15, 20, 40 ou 60 minutos e escolhe o que acontece ao atingir esse tempo: pausar (padrão) ou encerrar e abrir a reflexão. A pausa automática congela a cidade e o relógio, preserva a tarefa e permite continuar a mesma cidade com um novo período da duração configurada. O painel também oferece Pausar para todos, Retomar atividade e Encerrar para todos. A pausa coletiva só é liberada pelo professor; retomar preserva o tempo já usado. Encerrar abre a reflexão sem oferta de recompensa. Uma nova aula reinicia relógios e preserva as cidades. Os clientes recebem alterações em aproximadamente cinco segundos, enquanto a página está ativa e conectada.
 
 A reflexão usa cinco perguntas curtas e respostas com ícones, permite pular tudo e não salva nem classifica respostas individuais. O tempo fica pausado em diálogos e com a página oculta; não há progressão offline.
 
@@ -111,7 +111,7 @@ Administração em `/administracao`:
 - Login do professor e pesquisa dos nomes exatos cadastrados.
 - Consulta de horário do salvamento, quantidade de construções e habitantes da cidade; sem avaliação individual de autocontrole.
 - Troca de senha exigindo a senha atual; invalidação das sessões antigas.
-- Controle de duração, prazos e encerramento coletivo.
+- Controle de duração, ação ao atingir o tempo, pausa, retomada e encerramento coletivo.
 - Senha inicial fornecida pelo usuário configurada apenas no ambiente do servidor, por hash; nenhuma senha real está no código ou no histórico deste repositório.
 - Sessões com tokens aleatórios de 256 bits, armazenados por hash; cookies HttpOnly, SameSite=Strict e Secure em HTTPS. Limite de tentativas administrativas e verificação de origem nas alterações.
 
@@ -148,11 +148,11 @@ Interface: `http://127.0.0.1:5176`. O serviço central local usa SQLite em `.dat
 - `drizzle/`: migração SQL de esquema, sem usuários ou dados reais.
 - `scripts/build-worker.mjs`: empacotamento do jogo e servidor para a hospedagem.
 
-Esta versão precisa de servidor; GitHub Pages isoladamente não fornece o banco ou a autenticação. O fluxo do GitHub valida testes e compilação. O endereço privado da prévia é fornecido diretamente ao proprietário. Configure sua própria hospedagem para uma implantação independente.
+Esta versão precisa de servidor; GitHub Pages isoladamente não fornece o banco ou a autenticação. O fluxo do GitHub valida testes e compilação. O endereço da demonstração é fornecido pelo proprietário. Configure sua própria hospedagem para uma implantação independente.
 
 ## Validação e limites
 
-Os resultados locais ficam em `evidence/testes-v3.txt`. Os testes incluem as versões anteriores e novas verificações de:
+A suíte atual tem 52 testes aprovados, incluindo limite com pausa ou encerramento e controles separados de pausa e retomada. Os resultados da versão anterior ficam em `evidence/testes-v3.txt`. Os testes incluem as versões anteriores e novas verificações de:
 
 - ocupação e rotação de construções com múltiplas células;
 - capacidades 40/100/150/300 e desbloqueios por população;
@@ -163,7 +163,7 @@ Os resultados locais ficam em `evidence/testes-v3.txt`. Os testes incluem as ver
 - orientação das casas para ruas adjacentes;
 - login administrativo, troca de senha, sessão, origem e limite de tentativas;
 - nome exato, salvamento central e conflitos entre gravações;
-- encerramento coletivo e configuração de uma hora.
+- pausa, retomada e encerramento coletivo, limite automático e configuração de uma hora.
 
 Foi verificado na hospedagem real: serviço respondendo, cidade gravada e reaberta em uma segunda sessão, e nome recuperável no painel administrativo. A conta fictícia `Vorschau-Stadt` foi usada nesse teste, sem dados de estudantes. Dados do banco e credenciais não são publicados no GitHub.
 
