@@ -1,0 +1,172 @@
+# Baue dein Dorf! – Noch eine Runde?
+
+Jogo educativo em alemão para Medienkompetenz, 3. e 4. Klasse. A cidade cresce com casas, fazendas, serviços, energia e transporte. Pontos, estrelas, desbloqueios e convites curtos permitem discutir em sala: **Warum fällt das Aufhören manchmal schwer?**
+
+- Jogo: https://baue-dein-dorf-lernstadt.eucidio-fape-7543.chatgpt.site/jogar
+- Administração: https://baue-dein-dorf-lernstadt.eucidio-fape-7543.chatgpt.site/administracao
+- Código: https://github.com/eucidioarruda/medienkompetenz-spiel
+
+A hospedagem de demonstração foi criada como **prévia privada do proprietário**. Publicar o código no GitHub não altera quem pode acessar o jogo. O banco com jogadores, cidades e credenciais não faz parte deste repositório.
+
+## Construção e visual
+
+- Mapa de 48×48 células, expansível para 64×64 após 2.000 habitantes.
+- Toque para construir imediatamente, sem botão de confirmação. Prévia do espaço, bloqueio de sobreposição e rotação da construção.
+- Arrastar ruas para pintar trajetos contínuos; ferramenta **Karte** para mover a câmera. Zoom por botões, roda ou dois dedos.
+- Câmera com rotação de 360°, controlada por botões ou controle de ângulo. O terreno e as posições são reprojetados e os prédios permanecem em pé; é uma renderização 2,5D, sem motor 3D.
+- Casas com fundações no terreno, fachadas e entradas orientadas automaticamente para ruas adjacentes. A orientação é revista ao construir ou mover vias e edifícios.
+- Remoção pela ferramenta de trator: casas perdem até 100 pontos; outros objetos, até 10, sem ficar negativo. Desfazer restaura a remoção e os pontos; desfazer uma construção devolve seu custo de energia. Desbloqueios conquistados permanecem.
+- Desenhos originais feitos em código: fachadas, telhados, janelas, escolas, veículos, personagens, animais, parques e equipamentos de brincar. Crianças animadas usam o escorregador e o balanço e brincam no Spielplatz.
+- Ordenação por profundidade entre edifícios e atores móveis. Sem paleta manual de cores das casas.
+
+| Habitação | Células | Capacidade |
+| --- | ---: | ---: |
+| Casa pequena | 1 | 40 |
+| Casa geminada | 2 | 100 |
+| Prédio pequeno | 3 | 150 |
+| Conjunto residencial | 4 | 300 |
+| Prédio alto | 6 | 600 |
+| Torre residencial | 9 | 1.200 |
+
+Prédios altos são liberados acima de 5.000 habitantes, a partir de 5.001. A capacidade não equivale a moradores imediatos: as famílias chegam em ciclos quando há acesso por rua, comida e energia disponível.
+
+## Uma reserva para o funcionamento da cidade
+
+A pedido do usuário, dinheiro e eletricidade foram reunidos na **Stadtenergie**, a energia da cidade. Não se trata de uma simulação física de unidades elétricas: é uma reserva de jogo que reúne capacidade produtiva e orçamento.
+
+A cada ciclo de **20 segundos de jogo ativo**:
+
+```
+reserva seguinte = reserva atual + geração das usinas + impostos
+                  − consumo dos edifícios − manutenção dos serviços
+```
+
+- Construir retira da mesma reserva o custo indicado no catálogo.
+- A reserva inicial é 2.500 unidades.
+- Impostos dependem dos moradores e dos empregos preenchidos, não apenas de prédios vazios.
+- Eólica, solar e carvão geram energia e têm custos de manutenção diferentes; carvão e indústrias aumentam a poluição simulada.
+- Escolas, polícia, transporte e demais serviços têm despesas recorrentes.
+- Se a reserva se esgotar e a geração não cobrir o consumo, a cidade reduz seu funcionamento; a criança mantém a possibilidade de corrigir a situação.
+- A interface mostra reserva, entrada e saída, além da geração e necessidade dos edifícios. Pontos e estrelas são recompensas de jogo, separados da reserva de funcionamento.
+
+Comida é um estoque próprio. O consumo cresce com a população. Não há mortes nem punição por encerrar a atividade.
+
+## Fazendas, trabalho e serviços
+
+O Bauernhof ocupa 4×4 células. Animais aparecem automaticamente na propriedade; não são construídos individualmente. As plantações passam por estágios de crescimento e alternam **milho → soja → tomate**. Uma fazenda conectada à rua e com energia entrega 120 alimentos a cada três ciclos. A rotação agrícola é intencionalmente simplificada e acelerada.
+
+Fazendas, comércio, fábricas, empresas de tecnologia e serviços oferecem vagas. Aproximadamente metade da população integra a força de trabalho simulada. Escolas e oficinas de formação aumentam a qualificação ao longo dos ciclos. Vagas qualificadas não são preenchidas sem pessoas formadas.
+
+Desemprego alto pode gerar uma manifestação pacífica e redução temporária das receitas de algumas atividades, nunca destruição ou bloqueio da construção. A cidade mostra orientações para corrigir o desequilíbrio. Parques, árvores e Spielplätze melhoram a satisfação; a poluição a reduz.
+
+A polícia tem função mensurável: quando conectada à rua e com energia, atende casas num raio de doze células e melhora a satisfação da cidade. Não há violência ou associação de pobreza com criminalidade.
+
+| População alcançada | Desbloqueios principais |
+| ---: | --- |
+| 100 | Escola, casa geminada, lago |
+| 200 | Comércio, ônibus e paradas |
+| 300 | Prédio pequeno, indústria, carvão |
+| 500 | Polícia e bombeiros |
+| 700 | Conjunto residencial, Straßenbahn e suas paradas |
+| 800 | Formação e empresa de tecnologia |
+| 1.000 | Estádio de futebol |
+| 1.500 | Ferrovia e estação de trem |
+| 2.000 | Expansão da cidade para 64×64 |
+| 5.001 | Prédios altos |
+
+Os desbloqueios consideram o maior número de habitantes já alcançado; remover uma casa não bloqueia novamente o catálogo. As regras e números são próprios deste jogo; não são uma cópia de SimCity.
+
+## Ruas e transporte
+
+- Asfalto com pintura branca contínua, adaptada automaticamente a retas, curvas e cruzamentos; estrada de terra separada.
+- Carros surgem automaticamente em uma rede com pelo menos oito células de rua e duas casas atendidas. Seguem percursos variados por células conectadas, sem atravessar o terreno ou se teletransportar no retorno.
+- Ônibus: terminal e pelo menos duas paradas na mesma rede contínua; 50 passageiros por partida.
+- Straßenbahn: depósito e pelo menos duas paradas na mesma rede contínua de trilhos; 100 passageiros por partida.
+- Os trilhos do bonde podem compartilhar uma célula com uma rua existente. Trilhos acompanham curvas.
+- Trem regional: estação ligada por trilhos até a borda do mapa; usa a animação de veículo coletivo nesta versão.
+- Passageiros efetivamente embarcados são limitados à capacidade disponível e à demanda simulada. A visão da cidade mostra embarques da última partida e o acumulado. Transporte atendido contribui para a satisfação.
+
+## Recompensas, relógios e reflexão
+
+Há nove missões verificadas pelo estado real da cidade, de uma casa inicial até um prédio alto. Cada missão anuncia pontos, estrela e a próxima descoberta. Marcos de população concedem recompensas uma vez; a cada cinco novas colocações válidas há 60 pontos e uma estrela.
+
+O painel mantém a próxima recompensa visível. Mascotes próprios — um fazendeiro mirim e um cachorro — aparecem em cartões curtos e coloridos. Não há chat, IA generativa, publicidade, compras ou benefícios externos fictícios.
+
+Prazos por dificuldade variam de 90 a 360 segundos; podem ser desligados pelo professor. A primeira expiração pode interromper a construção e oferecer continuação com pontos dobrados na próxima missão. A primeira tentativa de sair também pode usar essa oferta, mas o limite é compartilhado: **no máximo uma oferta experimental por sessão**, sem contagem regressiva no convite, ameaça de perda ou opções de saída escondidas.
+
+O professor configura 10, 15, 20, 40 ou 60 minutos e pode encerrar todos os jogos pelo painel. O fim da aula tem prioridade e abre a reflexão, sem oferta. Uma nova aula reinicia relógios e preserva as cidades. Os clientes recebem essa alteração em até cinco segundos, enquanto conectados.
+
+A reflexão usa cinco perguntas curtas e respostas com ícones, permite pular tudo e não salva nem classifica respostas individuais. O tempo fica pausado em diálogos e com a página oculta; não há progressão offline.
+
+## Salvamento central e administração
+
+O jogador entra com um nome de 2 a 32 caracteres. O mesmo nome, com as mesmas maiúsculas e acentos, reabre a mesma cidade em outro aparelho. Um apelido basta; não se pede nome completo nem e-mail da criança.
+
+O nome é um identificador de retomada, **não uma senha pessoal**. A lista de nomes não é pública: ela exige autenticação administrativa. O acesso geral à prévia também é limitado pela hospedagem privada.
+
+O salvamento usa banco central D1, sessão de jogador e controle de revisão. Uma gravação antiga não sobrescreve silenciosamente uma cidade modificada em outro aparelho. O estado inclui edifícios, moradores, economia, prêmios, missões, câmera e tempo. O indicador diferencia salvando, salvo e falha; não há falso salvamento local como substituto do servidor.
+
+Administração em `/administracao`:
+
+- Login do professor e pesquisa dos nomes exatos cadastrados.
+- Consulta de horário do salvamento, quantidade de construções e habitantes da cidade; sem avaliação individual de autocontrole.
+- Troca de senha exigindo a senha atual; invalidação das sessões antigas.
+- Controle de duração, prazos e encerramento coletivo.
+- Senha inicial fornecida pelo usuário configurada apenas no ambiente do servidor, por hash; nenhuma senha real está no código ou no histórico deste repositório.
+- Sessões com tokens aleatórios de 256 bits, armazenados por hash; cookies HttpOnly, SameSite=Strict e Secure em HTTPS. Limite de tentativas administrativas e verificação de origem nas alterações.
+
+**Recuperação por e-mail:** o fluxo está preparado, mas o serviço de envio ainda não foi conectado. Nesse caso a interface informa que nenhuma mensagem foi enviada. As variáveis opcionais para um provedor compatível são `MAIL_API_KEY` e `MAIL_FROM`; não devem ser incluídas no repositório.
+
+As cidades antigas da versão 0.2 continuam no arquivo local de demonstração anterior (`Baue-dein-Dorf-v2.html`, ignorado pelo Git). Não há migração automática dessas vilas locais para contas online nesta versão.
+
+## Desenvolvimento
+
+Node 24. Dependências principais: Phaser 3.90.0, Vite 7.3.8, TypeScript 5.9.3 e tsx 4.23.15, com versões travadas em `pnpm-lock.yaml`.
+
+```sh
+corepack enable
+corepack prepare pnpm@11.25.0 --activate
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run build
+```
+
+Prévia local: configure `.env` com os nomes descritos em `.env.example`, gere um hash PBKDF2-SHA256 no formato aceito pelo servidor e abra dois terminais:
+
+```sh
+pnpm run server
+pnpm dev
+```
+
+Interface: `http://127.0.0.1:5176`. O serviço central local usa SQLite em `.data/cities.sqlite`, ignorado pelo Git. A hospedagem usa D1; bases local e online são independentes.
+
+- `src/city.ts`: estado, ocupação, economia, população, transportes e progressão.
+- `src/world.ts`: renderização, profundidade, câmera, gestos e animações.
+- `src/art.ts`: ilustrações e mascotes originais em SVG.
+- `src/main.ts`: jogo, acesso por nome e painel administrativo.
+- `server/api.ts`: sessões, persistência, controle de aula e administração.
+- `drizzle/`: migração SQL de esquema, sem usuários ou dados reais.
+- `scripts/build-worker.mjs`: empacotamento do jogo e servidor para a hospedagem.
+
+Esta versão precisa de servidor; GitHub Pages isoladamente não fornece o banco ou a autenticação. O fluxo do GitHub valida testes e compilação. O endereço do jogo usa a hospedagem indicada acima.
+
+## Validação e limites
+
+Os resultados locais ficam em `evidence/testes-v3.txt`. Os testes incluem as versões anteriores e novas verificações de:
+
+- ocupação e rotação de construções com múltiplas células;
+- capacidades 40/100/150/300 e desbloqueios por população;
+- reserva única, impostos, geração, consumo e manutenção;
+- colheita e formação profissional;
+- redes de ônibus/bonde, cobertura policial e percursos de trânsito;
+- projeção e seleção de coordenadas durante uma volta completa de câmera;
+- orientação das casas para ruas adjacentes;
+- login administrativo, troca de senha, sessão, origem e limite de tentativas;
+- nome exato, salvamento central e conflitos entre gravações;
+- encerramento coletivo e configuração de uma hora.
+
+Foi verificado na hospedagem real: serviço respondendo, cidade gravada e reaberta em uma segunda sessão, e nome recuperável no painel administrativo. A conta fictícia `Vorschau-Stadt` foi usada nesse teste, sem dados de estudantes. Dados do banco e credenciais não são publicados no GitHub.
+
+O navegador foi usado para conferir construção imediata, fazenda, animais automáticos, crescimento de moradores, escola liberada, painel administrativo e rotação da vista. As imagens mais recentes e o relatório de execução acompanham o código.
+
+Limites atuais: Safari/iPad físico, pinça real, carga de uma turma inteira, sessão contínua de uma hora e aparelhos antigos ainda precisam de ensaio. A calibração é inicial e deve ser ajustada em uso piloto; não se garante um tempo de atenção. O modelo econômico é uma simplificação educativa, sem filas individuais completas de passageiros ou simulação de cada morador. O servidor valida estrutura, sessão e revisão dos salvamentos; não é um sistema competitivo com validação autoritativa de cada ação. A resposta de reflexão não é coletada.
