@@ -34,20 +34,16 @@ Prédios altos são liberados acima de 5.000 habitantes, a partir de 5.001. A ca
 
 A pedido do usuário, dinheiro e eletricidade foram reunidos na **Stadtenergie**, a energia da cidade. Não se trata de uma simulação física de unidades elétricas: é uma reserva de jogo que reúne capacidade produtiva e orçamento.
 
-A cada ciclo de **20 segundos de jogo ativo**:
+A cada **5 segundos de jogo ativo**, a reserva recebe impostos dos moradores, renda dos negócios efetivamente abastecidos e com funcionários, e geração das usinas. Dela saem consumo, manutenção e pessoal dos serviços públicos. A população, a educação e as colheitas continuam avançando em ciclos de 20 segundos; esses ciclos não cobram nem pagam a economia novamente.
 
-```
-reserva seguinte = reserva atual + geração das usinas + impostos
-                  − consumo dos edifícios − manutenção dos serviços
-```
-
-- Construir retira da mesma reserva o custo indicado no catálogo.
-- A reserva inicial é 2.500 unidades.
-- Impostos dependem dos moradores e dos empregos preenchidos, não apenas de prédios vazios.
-- Eólica, solar e carvão geram energia e têm custos de manutenção diferentes; carvão e indústrias aumentam a poluição simulada.
-- Escolas, polícia, transporte e demais serviços têm despesas recorrentes.
-- Se a reserva se esgotar e a geração não cobrir o consumo, a cidade reduz seu funcionamento; a criança mantém a possibilidade de corrigir a situação.
-- A interface mostra reserva, entrada e saída, além da geração e necessidade dos edifícios. Pontos e estrelas são recompensas de jogo, separados da reserva de funcionamento.
+- Reserva inicial: 2.500 unidades. Construir usa a mesma reserva.
+- Renda máxima por 5 segundos: fazenda 10, café 6, açougue/padaria 8, roupas 16, supermercado 35, centro comercial 90, fábrica 110 e tecnologia 200. Vagas vazias e falta de energia reduzem a receita.
+- Impostos residenciais aumentam com moradores, qualidade das casas e satisfação. Escolas, saúde, segurança, lazer e transporte favorecem o bem-estar; educação também permite preencher empregos qualificados.
+- Serviços públicos têm despesas de funcionamento e pessoal, mostradas separadamente no balanço. Sua contribuição para satisfação e produtividade ajuda os impostos.
+- Apoio inicial por pagamento: 15 nos primeiros 5 minutos, 10 até 10 minutos, 5 até 20 minutos; depois zero. Esse relógio acumulado não reinicia com uma nova aula.
+- Uma ajuda de recuperação de 800 unidades pode ocorrer uma única vez por cidade quando a reserva fica abaixo de 300 e o saldo recorrente é inferior a 40.
+- Cada missão concluída também paga Stadtenergie real: 400, 500, 650, 800, 1.000, 1.200, 1.600, 2.000 e 2.500, uma única vez. Pontos e estrelas continuam separados.
+- O cabeçalho mostra entrada e saída por 5 segundos; o balanço discrimina impostos, negócios, usinas, apoio e despesas.
 
 Comida é um estoque próprio. O consumo cresce com a população. Não há mortes nem punição por encerrar a atividade.
 
@@ -100,9 +96,9 @@ A reflexão usa cinco perguntas curtas e respostas com ícones, permite pular tu
 
 ## Salvamento central e administração
 
-O jogador entra com um nome de 2 a 32 caracteres. O mesmo nome, com as mesmas maiúsculas e acentos, reabre a mesma cidade em outro aparelho. Um apelido basta; não se pede nome completo nem e-mail da criança.
+O jogador entra com um nome, sem limite próprio de caracteres. O mesmo nome, com as mesmas maiúsculas e acentos, reabre a mesma cidade em outro aparelho. Um apelido basta; não se pede nome completo nem e-mail da criança.
 
-O nome é um identificador de retomada, **não uma senha pessoal**. A lista de nomes não é pública: ela exige autenticação administrativa. O acesso geral à prévia também é limitado pela hospedagem privada.
+O nome é um identificador de retomada, **não uma senha pessoal**. A lista de nomes não é pública: ela exige autenticação administrativa. O jogo está público por escolha do proprietário; a administração permanece protegida.
 
 O salvamento usa banco central D1, sessão de jogador e controle de revisão. Uma gravação antiga não sobrescreve silenciosamente uma cidade modificada em outro aparelho. O estado inclui edifícios, moradores, economia, prêmios, missões, câmera e tempo. O indicador diferencia salvando, salvo e falha; não há falso salvamento local como substituto do servidor.
 
@@ -168,19 +164,19 @@ Ao congelar pelo professor ou pelo tempo, o cliente solicita salvamento imediato
 
 A primeira missão exige um gerador. Dinheiro disponível não substitui a necessidade de geração para o crescimento; não aparecem pedestres nem carros antes dos primeiros moradores. O mapa começa com 4.096 células e cresce para 9.216. Cidades antigas de 48×48 ganham a área de 64×64 preservando posições. Casas novas do tipo Wohnhaus ocupam 2×2; antigas casas em linha passam para 2×2 somente se não houver colisão, preservando o formato anterior quando necessário.
 
-30% dos moradores são crianças: um terço precisa de Grundschule, dois terços de Gymnasium. Capacidades: 300 e 600; uma vaga docente para cada 30 crianças. A informação do prédio mostra matrículas e pessoal disponível. Até 10% da população precisa de atendimento por dia simulado: clínica para 50, hospital para 500; uma vaga médica por 50 pacientes e uma de enfermagem por 25. Falta de energia ou de pessoal reduz o atendimento. As vagas e a qualificação continuam sendo uma simulação agregada, não pessoas identificadas individualmente.
+30% dos moradores são crianças: um terço precisa de Grundschule, dois terços de Gymnasium. Capacidades: 300 e 600; uma vaga docente e uma vaga de apoio para cada 30 crianças. Metade da equipe é docente, metade cuida de limpeza e apoio. A informação do prédio mostra matrículas e pessoal disponível. Até 10% da população precisa de atendimento por dia simulado: clínica para 50, hospital para 500; uma vaga médica por 50 pacientes e uma de enfermagem por 25. A equipe de apoio tem o dobro da soma de médicos e enfermagem: clínica completa tem 9 vagas e hospital completo tem 90. Fábricas oferecem 100 vagas e tecnologia 150. Falta de energia ou de pessoal reduz o atendimento. As vagas e a qualificação continuam sendo uma simulação agregada, não pessoas identificadas individualmente.
 
 60% dos adultos procuram emprego. O catálogo Handel reúne café (1 célula, 3 empregos), açougue (1, 4), padaria (1, 4), roupas (2, 8), supermercado (4, 20) e centro comercial (8, 55). Há mensagens adicionais para insuficiência de vagas escolares, saúde, trabalho, polícia, bombeiros e transporte. Uma polícia por 1.000 moradores; bombeiros por 500. Desemprego aumenta a pressão de segurança em um ponto percentual por turno, mitigada pela polícia. Acima de 5% de moradores sob custódia surge a demanda por prisão. Incêndios visuais ocasionais começam a partir de 500 habitantes, acionam os bombeiros e não destroem casas.
 
 A frota de ônibus cresce com os moradores da rede, até três veículos por ponto e 50 lugares por ônibus. Pontos perto de escolas e trabalho são incentivados. Ônibus verdes e menores entram no terminal e permanecem visíveis sobre o pátio; paradas têm tempo de permanência. Maior demanda não atendida aumenta os carros e a congestão. Semáforos alternados em cruzamentos interrompem a passagem de veículos no vermelho. Ruas de duas pistas paralelas têm canteiro central e capacidade maior; seu canteiro não é contado como um cruzamento.
 
-A interface fica compacta e o botão **Mehr Karte** recolhe os menus. Toque curto constrói; manter pressionado e arrastar move a câmera. Dois dedos fazem zoom ancorado e deslocamento. Para ruas, trilhos e cabos, selecione **Strecke**, arraste e solte. Recuar o dedo corta a prévia; gestos de pinça, pressão longa e cancelamento não constroem. O arraste comum nunca pinta ruas automaticamente.
+A interface fica compacta e o botão **Mehr Karte** recolhe os menus. Toque curto constrói; manter pressionado e arrastar move a câmera. Dois dedos fazem zoom ancorado e deslocamento. Com ruas, trilhos ou cabos selecionados, arraste diretamente e solte para construir o percurso; **Strecke** continua disponível. Recuar corta a prévia. Pinça, pressão longa antes do arraste e cancelamento não constroem; construções existentes são protegidas e células repetidas não são cobradas novamente.
 
 Animais ficam num pasto dentro dos 4×4 da fazenda, sobre a camada do terreno. Há mais moradores circulando, com pausas para conversa, e movimento de clientes nos comércios. Casas evoluem da obra para o prédio e de um entorno simples para jardim e luxo conforme os serviços próximos. Carvão é a geração mais cara e limita a qualidade de moradias próximas; eólicas perdem potência com casas num raio de sete células. Tecnologia, comércio, polícia e bombeiros têm desenhos próprios.
 
 ## Validação e limites
 
-A suíte atual tem 76 testes aprovados, incluindo limite com pausa ou encerramento e controles separados de pausa e retomada. A execução atual está em `evidence/testes-cidade-v5.txt`; os resultados anteriores ficam em `evidence/testes-v3.txt`. Os testes incluem as versões anteriores e novas verificações de:
+A suíte atual tem 85 testes aprovados, incluindo limite com pausa ou encerramento e controles separados de pausa e retomada. A execução atual está em `evidence/testes-economia.txt`; os resultados anteriores ficam em `evidence/testes-v3.txt`. Os testes incluem as versões anteriores e novas verificações de:
 
 - ocupação e rotação de construções com múltiplas células;
 - capacidades 40/100/150/300 e desbloqueios por população;
@@ -198,3 +194,9 @@ Foi verificado na hospedagem real: serviço respondendo, cidade gravada e reaber
 O navegador foi usado para conferir construção imediata, fazenda, animais automáticos, crescimento de moradores, escola liberada, painel administrativo e rotação da vista. O relatório de execução acompanha o código. As capturas da prévia são mantidas localmente e não são publicadas no GitHub. Foram conferidos os ângulos de 0°, 90°, 180° e 270°, a construção após girar a vista e a centralização após uma rotação. A centralização redesenha terreno e edifícios no novo ângulo para evitar deslocamentos de camadas.
 
 Limites atuais: Safari/iPad físico, pinça real, carga de uma turma inteira, sessão contínua de uma hora e aparelhos antigos ainda precisam de ensaio. A calibração é inicial e deve ser ajustada em uso piloto; não se garante um tempo de atenção. O modelo econômico é uma simplificação educativa, sem filas individuais completas de passageiros ou simulação de cada morador. O servidor valida estrutura, sessão e revisão dos salvamentos; não é um sistema competitivo com validação autoritativa de cada ação. A resposta de reflexão não é coletada.
+
+## Calibração dos primeiros 20 minutos
+
+O botão alemão **Zeigen** aponta o problema no mapa, centraliza a câmera e destaca os locais; incêndios têm prioridade e indicam a construção exata. O minimapa também mostra esses pontos.
+
+A simulação reproduzível `node --import tsx scripts/economy-playthrough.mjs` faz construções pagas e respeita desbloqueios, vagas, comida e crescimento. Em `evidence/economia-20-minutos.json`, a mesma estratégia teve 19 construções em 20 minutos com a economia anterior e 57 com a nova. A nova concluiu as nove missões e a sequência planejada em 12min24s, sem espera por saldo. É uma simulação de regras, sem tempo de leitura de diálogos ou comportamento de uma criança; precisa de validação em sala.

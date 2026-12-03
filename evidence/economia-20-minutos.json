@@ -1,0 +1,89 @@
+{
+  "method": "Scripted legal purchases every 12 active seconds, identical initial paid road layout; the faster-growing city builds extra farms as needed. Dialog reading and real classroom play are not simulated.",
+  "before": {
+    "snapshots": [
+      {
+        "minutes": 5,
+        "population": 370,
+        "money": 474,
+        "buildings": 18,
+        "mission": 4,
+        "waitingFor": "gymnasium"
+      },
+      {
+        "minutes": 10,
+        "population": 420,
+        "money": 56,
+        "buildings": 19,
+        "mission": 4,
+        "waitingFor": "busDepot"
+      },
+      {
+        "minutes": 15,
+        "population": 420,
+        "money": 151,
+        "buildings": 19,
+        "mission": 4,
+        "waitingFor": "busDepot"
+      },
+      {
+        "minutes": 20,
+        "population": 420,
+        "money": 246,
+        "buildings": 19,
+        "mission": 4,
+        "waitingFor": "busDepot"
+      }
+    ],
+    "buildings": 19,
+    "money": 246,
+    "population": 420,
+    "mission": 4,
+    "stalledSeconds": 936,
+    "longestWaitSeconds": 816,
+    "completedAt": null
+  },
+  "after": {
+    "snapshots": [
+      {
+        "minutes": 5,
+        "population": 370,
+        "money": 3067,
+        "buildings": 22,
+        "mission": 4,
+        "waitingFor": "industry"
+      },
+      {
+        "minutes": 10,
+        "population": 3195,
+        "money": 17317,
+        "buildings": 46,
+        "mission": 8,
+        "waitingFor": "school"
+      },
+      {
+        "minutes": 15,
+        "population": 5970,
+        "money": 53467,
+        "buildings": 57,
+        "mission": 9,
+        "waitingFor": null
+      },
+      {
+        "minutes": 20,
+        "population": 5970,
+        "money": 95522,
+        "buildings": 57,
+        "mission": 9,
+        "waitingFor": null
+      }
+    ],
+    "buildings": 57,
+    "money": 95522,
+    "population": 5970,
+    "mission": 9,
+    "stalledSeconds": 0,
+    "longestWaitSeconds": 0,
+    "completedAt": 744
+  }
+}
