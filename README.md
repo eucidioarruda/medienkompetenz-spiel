@@ -10,7 +10,7 @@ O jogo de demonstração está público por escolha do proprietário; a administ
 
 ## Construção e visual
 
-- Mapa de 48×48 células, expansível para 64×64 após 2.000 habitantes.
+- Mapa de 64×64 células, expansível para 96×96 após 2.000 habitantes.
 - Toque para construir imediatamente, sem botão de confirmação. Prévia do espaço, bloqueio de sobreposição e rotação da construção.
 - Arrastar ruas para pintar trajetos contínuos; ferramenta **Karte** para mover a câmera. Zoom por botões, roda ou dois dedos.
 - Câmera com rotação de 360°, controlada por botões ou controle de ângulo. O terreno e as posições são reprojetados e os prédios permanecem em pé; é uma renderização 2,5D, sem motor 3D.
@@ -23,7 +23,7 @@ O jogo de demonstração está público por escolha do proprietário; a administ
 | --- | ---: | ---: |
 | Casa pequena | 1 | 40 |
 | Casa geminada | 2 | 100 |
-| Prédio pequeno | 3 | 150 |
+| Prédio pequeno (2×2) | 4 | 150 |
 | Conjunto residencial | 4 | 300 |
 | Prédio alto | 6 | 600 |
 | Torre residencial | 9 | 1.200 |
@@ -55,7 +55,7 @@ Comida é um estoque próprio. O consumo cresce com a população. Não há mort
 
 O Bauernhof ocupa 4×4 células. Animais aparecem automaticamente na propriedade; não são construídos individualmente. As plantações passam por estágios de crescimento e alternam **milho → soja → tomate**. Uma fazenda conectada à rua, com energia e vagas preenchidas entrega 120 alimentos a cada três ciclos; vagas vazias reduzem a colheita proporcionalmente. A rotação agrícola é intencionalmente simplificada e acelerada.
 
-Fazendas, comércio, fábricas, empresas de tecnologia e serviços oferecem vagas. Aproximadamente metade da população integra a força de trabalho simulada. Escolas e oficinas de formação aumentam a qualificação ao longo dos ciclos. Vagas qualificadas não são preenchidas sem pessoas formadas.
+Fazendas, comércio, fábricas, empresas de tecnologia e serviços oferecem vagas. Crianças representam 30% da população; 60% dos adultos integram a força de trabalho simulada. Escolas e oficinas de formação aumentam a qualificação ao longo dos ciclos. Vagas qualificadas não são preenchidas sem pessoas formadas.
 
 Desemprego alto pode gerar uma manifestação pacífica e redução temporária das receitas de algumas atividades, nunca destruição ou bloqueio da construção. A cidade mostra orientações para corrigir o desequilíbrio. Parques, árvores e Spielplätze melhoram a satisfação; a poluição a reduz.
 
@@ -71,7 +71,7 @@ A polícia tem função mensurável: quando conectada à rua e com energia, aten
 | 800 | Formação e empresa de tecnologia |
 | 1.000 | Estádio de futebol |
 | 1.500 | Ferrovia e estação de trem |
-| 2.000 | Expansão da cidade para 64×64 |
+| 2.000 | Expansão da cidade para 96×96 |
 | 5.001 | Prédios altos |
 
 Os desbloqueios consideram o maior número de habitantes já alcançado; remover uma casa não bloqueia novamente o catálogo. As regras e números são próprios deste jogo; não são uma cópia de SimCity.
@@ -88,7 +88,7 @@ Os desbloqueios consideram o maior número de habitantes já alcançado; remover
 
 ## Recompensas, relógios e reflexão
 
-Há nove missões verificadas pelo estado real da cidade, de uma casa inicial até um prédio alto. Cada missão anuncia pontos, estrela e a próxima descoberta. Marcos de população concedem recompensas uma vez; a cada cinco novas colocações válidas há 60 pontos e uma estrela.
+Há nove missões verificadas pelo estado real da cidade, da geração inicial de energia até um prédio alto. Cada missão anuncia pontos, estrela e a próxima descoberta. Marcos de população concedem recompensas uma vez; a cada cinco novas colocações válidas há 60 pontos e uma estrela.
 
 O painel mantém a próxima recompensa visível. Mascotes próprios — um fazendeiro mirim e um cachorro — aparecem em cartões curtos e coloridos. Não há chat, IA generativa, publicidade, compras ou benefícios externos fictícios.
 
@@ -152,11 +152,11 @@ Esta versão precisa de servidor; GitHub Pages isoladamente não fornece o banco
 
 ## Ajustes de jogabilidade
 
-O jogo e toda a administração usam alemão, incluindo recuperação de acesso, estados e mensagens. O nome na partida mostra somente os três primeiros caracteres; o nome completo permanece como chave para reabrir a cidade e pode ser recuperado na administração protegida.
+O jogo e toda a administração usam alemão, incluindo recuperação de acesso, estados e mensagens. O nome completo aparece na partida e permanece como chave para reabrir a cidade. O campo de nome não tem limite próprio de caracteres; o limite geral de tamanho de requisição do servidor continua em vigor. O nome exato pode ser recuperado na administração protegida.
 
 Casas têm volumes recuados, telhados de duas águas, entradas cobertas, chaminés e pequenos jardins. A escola mantém seu terreno de 3×2 células, com um pátio lateral, brinquedos e crianças. O centro de saúde é liberado com a escola aos 100 moradores. O hospital, com fachada azul envidraçada e símbolo vermelho, é liberado a partir de 1.001 moradores; serviços de saúde com acesso viário e funcionários melhoram a cobertura e a satisfação.
 
-Carros são menores; ônibus amarelos são maiores, e bondes vermelhos são ainda mais longos. O terminal de ônibus usa as mesmas 2×2 células, agora com pátio aberto, duas baias, abrigo e trajetos que entram no terminal e param nas plataformas e nas paradas. A capacidade permanece em 50 pessoas por ônibus e 100 por bonde. Gleis pode ser colocado sobre asfalto ou estrada de terra.
+Carros são menores; ônibus verdes são maiores, e bondes vermelhos são ainda mais longos. O terminal de ônibus usa as mesmas 2×2 células, agora com pátio aberto, duas baias, abrigo e trajetos que entram no terminal e param nas plataformas e nas paradas. A capacidade permanece em 50 pessoas por ônibus e 100 por bonde. Gleis pode ser colocado sobre asfalto ou estrada de terra.
 
 Ruas, trilhos e cabos mostram uma prévia durante o gesto. Só são construídos ao soltar; uma rota bloqueada ou sem orçamento é rejeitada inteira. Um gesto é uma ação para desfazer. A Doppelstraße tem duas células de largura e desbloqueia depois de 800 moradores. Ela exige espaço livre; não apaga casas ou substitui ruas automaticamente.
 
@@ -164,9 +164,23 @@ O Wasserturm substitui a cerca no catálogo. Cercas já salvas tornam-se torres 
 
 Ao congelar pelo professor ou pelo tempo, o cliente solicita salvamento imediato e informa se foi concluído ou se houve falha. A aula continua com o tempo escolhido pelo professor, até 120 minutos. Alterações coletivas são recebidas em aproximadamente cinco segundos por páginas ativas e conectadas.
 
+## População, serviços e trânsito
+
+A primeira missão exige um gerador. Dinheiro disponível não substitui a necessidade de geração para o crescimento; não aparecem pedestres nem carros antes dos primeiros moradores. O mapa começa com 4.096 células e cresce para 9.216. Cidades antigas de 48×48 ganham a área de 64×64 preservando posições. Casas novas do tipo Wohnhaus ocupam 2×2; antigas casas em linha passam para 2×2 somente se não houver colisão, preservando o formato anterior quando necessário.
+
+30% dos moradores são crianças: um terço precisa de Grundschule, dois terços de Gymnasium. Capacidades: 300 e 600; uma vaga docente para cada 30 crianças. A informação do prédio mostra matrículas e pessoal disponível. Até 10% da população precisa de atendimento por dia simulado: clínica para 50, hospital para 500; uma vaga médica por 50 pacientes e uma de enfermagem por 25. Falta de energia ou de pessoal reduz o atendimento. As vagas e a qualificação continuam sendo uma simulação agregada, não pessoas identificadas individualmente.
+
+60% dos adultos procuram emprego. O catálogo Handel reúne café (1 célula, 3 empregos), açougue (1, 4), padaria (1, 4), roupas (2, 8), supermercado (4, 20) e centro comercial (8, 55). Há mensagens adicionais para insuficiência de vagas escolares, saúde, trabalho, polícia, bombeiros e transporte. Uma polícia por 1.000 moradores; bombeiros por 500. Desemprego aumenta a pressão de segurança em um ponto percentual por turno, mitigada pela polícia. Acima de 5% de moradores sob custódia surge a demanda por prisão. Incêndios visuais ocasionais começam a partir de 500 habitantes, acionam os bombeiros e não destroem casas.
+
+A frota de ônibus cresce com os moradores da rede, até três veículos por ponto e 50 lugares por ônibus. Pontos perto de escolas e trabalho são incentivados. Ônibus verdes e menores entram no terminal e permanecem visíveis sobre o pátio; paradas têm tempo de permanência. Maior demanda não atendida aumenta os carros e a congestão. Semáforos alternados em cruzamentos interrompem a passagem de veículos no vermelho. Ruas de duas pistas paralelas têm canteiro central e capacidade maior; seu canteiro não é contado como um cruzamento.
+
+A interface fica compacta e o botão **Mehr Karte** recolhe os menus. Toque curto constrói; manter pressionado e arrastar move a câmera. Dois dedos fazem zoom ancorado e deslocamento. Para ruas, trilhos e cabos, selecione **Strecke**, arraste e solte. Recuar o dedo corta a prévia; gestos de pinça, pressão longa e cancelamento não constroem. O arraste comum nunca pinta ruas automaticamente.
+
+Animais ficam num pasto dentro dos 4×4 da fazenda, sobre a camada do terreno. Há mais moradores circulando, com pausas para conversa, e movimento de clientes nos comércios. Casas evoluem da obra para o prédio e de um entorno simples para jardim e luxo conforme os serviços próximos. Carvão é a geração mais cara e limita a qualidade de moradias próximas; eólicas perdem potência com casas num raio de sete células. Tecnologia, comércio, polícia e bombeiros têm desenhos próprios.
+
 ## Validação e limites
 
-A suíte atual tem 61 testes aprovados, incluindo limite com pausa ou encerramento e controles separados de pausa e retomada. A execução atual está em `evidence/testes-jogabilidade.txt`; os resultados anteriores ficam em `evidence/testes-v3.txt`. Os testes incluem as versões anteriores e novas verificações de:
+A suíte atual tem 76 testes aprovados, incluindo limite com pausa ou encerramento e controles separados de pausa e retomada. A execução atual está em `evidence/testes-cidade-v5.txt`; os resultados anteriores ficam em `evidence/testes-v3.txt`. Os testes incluem as versões anteriores e novas verificações de:
 
 - ocupação e rotação de construções com múltiplas células;
 - capacidades 40/100/150/300 e desbloqueios por população;

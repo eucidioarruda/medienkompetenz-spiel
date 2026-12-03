@@ -23,7 +23,7 @@ export async function api(req:Request,env:Env):Promise<Response>{
  if(path==='/api/config'&&req.method==='GET'){const row=await env.DB.prepare('SELECT * FROM lesson_config WHERE id = 1').first();return json(row?{minutes:row.minutes,paused:!!row.paused,ended:!!row.ended,limitAction:row.limit_action||'pause',taskTimers:!!row.task_timers,epoch:row.epoch}:defaultLesson);}
  if(path==='/api/health')return json({ok:true,storage:'server'});
  if(path==='/api/player'&&req.method==='POST'){
- const b=await body(req),name=b.username;if(typeof name!=='string'||name.length<2||name.length>32||name!==name.trim()||!/^[\p{L}\p{N} _.-]+$/u.test(name))return json({error:'2–32 Zeichen: Buchstaben, Zahlen, Leerzeichen, Punkt oder Strich. Keine Leerzeichen am Rand.'},400);
+ const b=await body(req),name=b.username;if(typeof name!=='string'||name.length<2||name!==name.trim()||!/^[\p{L}\p{N} _.-]+$/u.test(name))return json({error:'Mindestens 2 Zeichen: Buchstaben, Zahlen, Leerzeichen, Punkt oder Strich. Keine Leerzeichen am Rand.'},400);
  const key='player:'+await digest(req.headers.get('CF-Connecting-IP')||'local');if(!await limit(env,key,40,60))return json({error:'Bitte warte einen Moment.'},429);
  const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO players(id,username,city,revision,updated_at) VALUES(?,?,?,0,?) ON CONFLICT(username) DO NOTHING').bind(id,name,JSON.stringify(freshCity()),Date.now()).run();
  const player=await env.DB.prepare('SELECT id,username,city,revision FROM players WHERE username = ? COLLATE BINARY').bind(name).first();
