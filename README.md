@@ -2,8 +2,8 @@
 
 Jogo educativo em alemão para Medienkompetenz, 3. e 4. Klasse. A cidade cresce com casas, fazendas, serviços, energia e transporte. Pontos, estrelas, desbloqueios e convites curtos permitem discutir em sala: **Warum fällt das Aufhören manchmal schwer?**
 
-- Jogo: `/jogar` no endereço da sua hospedagem.
-- Administração: `/administracao` no mesmo serviço, com acesso administrativo separado.
+- Jogo publicado: https://baue-dein-dorf.baue-dein-dorf.workers.dev/jogar
+- Administração: https://baue-dein-dorf.baue-dein-dorf.workers.dev/administracao, com acesso administrativo separado.
 - Código: https://github.com/eucidioarruda/medienkompetenz-spiel
 
 O jogo de demonstração está público por escolha do proprietário; a administração exige senha. A visibilidade do código no GitHub e o acesso à hospedagem são configurações separadas. O banco com jogadores, cidades e credenciais não faz parte deste repositório.
@@ -200,3 +200,9 @@ Limites atuais: Safari/iPad físico, pinça real, carga de uma turma inteira, se
 O botão alemão **Zeigen** aponta o problema no mapa, centraliza a câmera e destaca os locais; incêndios têm prioridade e indicam a construção exata. O minimapa também mostra esses pontos.
 
 A simulação reproduzível `node --import tsx scripts/economy-playthrough.mjs` faz construções pagas e respeita desbloqueios, vagas, comida e crescimento. Em `evidence/economia-20-minutos.json`, a mesma estratégia teve 19 construções em 20 minutos com a economia anterior e 57 com a nova. A nova concluiu as nove missões e a sequência planejada em 12min24s, sem espera por saldo. É uma simulação de regras, sem tempo de leitura de diálogos ou comportamento de uma criança; precisa de validação em sala.
+
+## Hospedagem Cloudflare
+
+A cidade foi transferida para Cloudflare Workers com banco D1 na conta do proprietário. O endereço anterior recebe um aviso em alemão com links para o jogo e a administração. A compilação normal continua gerando o jogo completo; `scripts/build-moved-site.mjs` gera somente o aviso para a hospedagem aposentada e não deve ser usado para atualizar o jogo na Cloudflare.
+
+A migração preserva nomes exatos, cidades, revisões e configurações da aula, além do hash da senha administrativa. As sessões temporárias não são transferidas; jogadores e professor entram novamente. Exportações, configurações de conta e arquivos de autorização ficam fora do repositório público.
