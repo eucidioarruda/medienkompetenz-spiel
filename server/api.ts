@@ -27,11 +27,11 @@ export async function api(req:Request,env:Env):Promise<Response>{
  const key='player:'+await digest(req.headers.get('CF-Connecting-IP')||'local');if(!await limit(env,key,40,60))return json({error:'Bitte warte einen Moment.'},429);
  const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO players(id,username,city,revision,updated_at) VALUES(?,?,?,0,?) ON CONFLICT(username) DO NOTHING').bind(id,name,JSON.stringify(freshCity()),Date.now()).run();
  const player=await env.DB.prepare('SELECT id,username,city,revision FROM players WHERE username = ? COLLATE BINARY').bind(name).first();
- return json({username:player.username,city:parseCity(player.city)||freshCity(),revision:player.revision},200,{'Set-Cookie':await startSession(req,env,player.id,'player')});
+ const restored=parseCity(player.city);if(!restored)return json({error:'Der gespeicherte Spielstand konnte nicht geöffnet werden. Er wurde nicht verändert. Bitte frage deine Lehrkraft.'},500);return json({username:player.username,city:restored,revision:player.revision},200,{'Set-Cookie':await startSession(req,env,player.id,'player')});
  }
  if(path==='/api/city'){
- const auth=await session(req,env,'player');if(!auth)return json({error:'Bitte melde dich mit deinem Spielnamen an.'},401);
- if(req.method==='GET'){const row=await env.DB.prepare('SELECT username,city,revision,updated_at FROM players WHERE id = ?').bind(auth.subject).first();return json({username:row.username,city:parseCity(row.city)||freshCity(),revision:row.revision,updatedAt:row.updated_at});}
+ const auth=await session(req,env,'player');if(!auth)return json({error:'Bitte melde dich mit deinem Stadtnamen an.'},401);
+ if(req.method==='GET'){const row=await env.DB.prepare('SELECT username,city,revision,updated_at FROM players WHERE id = ?').bind(auth.subject).first();if(!row)return json({error:'Die gespeicherte Stadt wurde nicht gefunden.'},404);const restored=parseCity(row.city);if(!restored)return json({error:'Der gespeicherte Spielstand konnte nicht geöffnet werden. Er wurde nicht verändert. Bitte frage deine Lehrkraft.'},500);return json({username:row.username,city:restored,revision:row.revision,updatedAt:row.updated_at});}
  if(req.method==='PUT'){const b=await body(req),city=parseCity(b.city);if(!city||!Number.isSafeInteger(b.revision))return json({error:'Dieser Spielstand ist nicht gültig.'},400);
  const result=await env.DB.prepare('UPDATE players SET city = ?, revision = revision + 1, updated_at = ? WHERE id = ? AND revision = ?').bind(JSON.stringify(city),Date.now(),auth.subject,b.revision).run();if(!result.meta.changes)return json({error:'Diese Stadt wurde auf einem anderen Gerät geändert. Bitte neu laden.'},409);return json({revision:b.revision+1,saved:true});}
  }

@@ -1,0 +1,41 @@
+{
+  "snapshots": [
+    {
+      "minutes": 5,
+      "population": 370,
+      "money": 2669,
+      "buildings": 22,
+      "mission": 4,
+      "waitingFor": "industry"
+    },
+    {
+      "minutes": 10,
+      "population": 3195,
+      "money": 21739,
+      "buildings": 46,
+      "mission": 8,
+      "waitingFor": "school"
+    },
+    {
+      "minutes": 15,
+      "population": 5970,
+      "money": 120704,
+      "buildings": 54,
+      "mission": 9,
+      "waitingFor": null
+    },
+    {
+      "minutes": 20,
+      "population": 5970,
+      "money": 233079,
+      "buildings": 54,
+      "mission": 9,
+      "waitingFor": null
+    }
+  ],
+  "completedAt": 720,
+  "buildings": 54,
+  "mission": 9,
+  "stalledSeconds": 0,
+  "note": "Controlled rules simulation; not a classroom timing guarantee."
+}

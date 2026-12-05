@@ -10,3 +10,9 @@
 @media(max-width:1000px){.topbar{gap:7px;padding:5px 8px}.game-brand{max-width:175px}.resource-icon{display:none}.resource i{display:none}.topbar #board-view{max-width:76px}.mission-panel.compact{width:215px}.world-tools{right:90px}.build-card{min-width:155px}}@media(orientation:portrait){.mission-panel.compact{width:210px;max-height:100px}.topbar{gap:4px}.game-brand{max-width:130px}.world-tools{left:8px}.topbar button{padding:6px}.map-controls canvas{display:none}}
 .mission-panel.compact{max-height:133px}.mission-panel.compact .prize-pill{display:inline-block;font-size:.68rem;padding:4px 6px;margin-top:5px}.mission-panel.compact.expanded{max-height:calc(100% - 115px)}
 .income-pulse{animation:energy-pulse .5s ease}@keyframes energy-pulse{50%{color:#bb8b21;text-shadow:0 0 12px #f4cf70}}#locate-need{background:#f5dc9b;color:#75582b;white-space:nowrap}#locate-need:focus-visible{outline:3px solid #ca763e}
+/* The planning controls share the existing compact dock. */
+#suggest-tool{background:#e8c66c;color:#354b3c;border:0;border-radius:12px;padding:5px 10px;font-size:12px;font-weight:750;white-space:nowrap;cursor:pointer}
+.construction-note{padding:12px;border-radius:12px;background:#fff0c7;color:#665126}
+.tax-control{display:flex;align-items:center;gap:14px;padding:12px 0;font-weight:650}.tax-control input{flex:1;min-width:80px;accent-color:#447a62}.tax-control output{min-width:42px}
+#object-upgrade{margin:8px 8px 8px 0}
+@media(max-width:700px){#suggest-tool{font-size:11px;padding:5px 7px}.status-strip>span{max-height:34px;overflow:hidden}}
