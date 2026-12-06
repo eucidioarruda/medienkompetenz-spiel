@@ -133,7 +133,7 @@ A calibração requer acompanhamento em sala. Safari/iPad físico, pinça real, 
 ## Expansão da cidade — dezembro de 2026
 
 - Menu com categorias e subabas: saúde, educação, segurança, limpeza, moradia, indústria, comércio, água, energia e modos de transporte. Montessori-Schule, Kita e Hochschule têm modelos próprios.
-- Todas as cidades existentes abrem em 128 × 128 campos sem mover construções. Apenas cidades novas escolhem planície, rio ou costa com ilha maior que um sexto do mapa. Selecionar outro terreno ao entrar numa cidade antiga não modifica seu mapa.
+- Todas as cidades existentes abrem em 128 × 128 campos sem mover construções. A tela de entrada escolhe o terreno apenas para cidades novas. Cidades existentes também podem trocar o terreno pelo botão **Gelände ändern**, com prévia e preservação dos edifícios. O rio procura um corredor livre; se um terreno não couber sem afetar construções, a operação é recusada sem modificar a cidade.
 - Água começa no reservatório ou torre e chega à rua diretamente ou por tubulação. As ruas distribuem água ao bairro. Edificações antigas mantêm a compatibilidade de abastecimento; novas moradias precisam de água.
 - A capacidade de energia é distribuída por proximidade à fonte; prédios sem atendimento ficam escurecidos e sinalizados.
 - Demografia: 7% Kita, 8% Grundschule, 15% ensino secundário, 10% ensino superior, 50% procuram emprego e 10% são demais moradores. Arredondamentos preservam o total. Alta tecnologia requer universidade ou Hochschule, sem remover empresas já salvas.
@@ -145,3 +145,15 @@ A calibração requer acompanhamento em sala. Safari/iPad físico, pinça real, 
 - Administração mostra o tempo ativo acumulado; pausas, janelas ocultas e novas rodadas não zeram o total. Para cidades antigas, o histórico acumulado da simulação é o ponto inicial.
 
 Verificação: 126 testes automatizados, compatibilidade de todas as 101 cidades na cópia privada do banco, simulação de 20 minutos (tarefas iniciais concluídas em aproximadamente 14 minutos) e pranchas renderizadas com os mesmos métodos gráficos do jogo. As pranchas não são capturas de navegador. A ferramenta de teste em navegador não está disponível nesta sessão; o ensaio visual no Safari/iPad físico continua pendente. Nenhum dado individual das cidades foi incluído nos artefatos públicos.
+
+## Modelos matemáticos e terrenos em cidades existentes
+
+As famílias HOU, APT, SCH e KITA do jogo Meine Mathe-Stadt foram adaptadas em cópias independentes em `src/visual-kit/`. O jogo original executa a mesma geometria com projeção própria, câmera de 360 graus e entradas orientadas para a rua. O projeto matemático não foi alterado. As ilustrações originais desse kit são creditadas a Meine Mathe-Stadt / Eucidio Arruda, sob CC BY 4.0; a adaptação mantém essa licença para as ilustrações.
+
+Cada aumento de capacidade seleciona outra arquitetura completa, com cinco modelos para casas, escolas e kitas e três modelos por tipo de edifício residencial. A qualidade do bairro e contadores antigos de reparos não ocultam as etapas de ampliação. Casas novas podem chegar a 3× a capacidade inicial e prédios residenciais a 2×; capacidades maiores já conquistadas nos jogos salvos são preservadas. A janela do edifício mostra o desenho atual e o próximo.
+
+**Gelände ändern** oferece prévia para cidades existentes. A troca conserva identificadores, posições, moradores, dinheiro e progresso. Construções são protegidas por um contorno de terra; o rio é roteado fora delas. Ruas atravessando nova água recebem apoio de ponte sem perder pistas ou ligações. A prévia é revalidada antes da aplicação e a ação pode ser desfeita.
+
+Ruas duplas seguem automaticamente a direção do traçado, incluindo curvas 2×2 com duas pistas, separação central e marcações curvas. O planejamento é atômico, contabiliza apenas pistas novas, permite prolongar uma rua existente e não cobra nem recompensa novamente uma repetição da mesma curva.
+
+Verificação desta revisão: 141 testes passaram; 102 cidades existentes e 25.348 construções preservadas na cópia privada do banco. Simulação econômica de vinte minutos com tarefas iniciais concluídas em aproximadamente quatorze minutos. Pranchas de arquitetura e de curvas foram produzidas pelos métodos gráficos reais; elas não substituem o teste em navegador/iPad físico, que permanece pendente por indisponibilidade da ferramenta nesta sessão.

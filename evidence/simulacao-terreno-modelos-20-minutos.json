@@ -1,0 +1,360 @@
+{
+  "snapshots": [
+    {
+      "minutes": 5,
+      "population": 320,
+      "money": 2429,
+      "buildings": 21,
+      "mission": 4,
+      "waitingFor": "busDepot"
+    },
+    {
+      "minutes": 10,
+      "population": 2370,
+      "money": 10178,
+      "buildings": 44,
+      "mission": 6,
+      "waitingFor": "industry"
+    },
+    {
+      "minutes": 15,
+      "population": 6120,
+      "money": 76954,
+      "buildings": 63,
+      "mission": 9,
+      "waitingFor": null
+    },
+    {
+      "minutes": 20,
+      "population": 6120,
+      "money": 158789,
+      "buildings": 63,
+      "mission": 9,
+      "waitingFor": null
+    }
+  ],
+  "buildings": 63,
+  "money": 158789,
+  "population": 6120,
+  "mission": 9,
+  "stalledSeconds": 0,
+  "longestWaitSeconds": 0,
+  "completedAt": 840,
+  "events": [
+    {
+      "t": 12,
+      "kind": "wind",
+      "balance": 1483
+    },
+    {
+      "t": 24,
+      "kind": "waterTower",
+      "balance": 1813
+    },
+    {
+      "t": 36,
+      "kind": "house",
+      "balance": 1805
+    },
+    {
+      "t": 48,
+      "kind": "house",
+      "balance": 1773
+    },
+    {
+      "t": 60,
+      "kind": "house",
+      "balance": 1765
+    },
+    {
+      "t": 72,
+      "kind": "farm",
+      "balance": 1963
+    },
+    {
+      "t": 120,
+      "kind": "school",
+      "balance": 2139
+    },
+    {
+      "t": 132,
+      "kind": "park",
+      "balance": 2754
+    },
+    {
+      "t": 144,
+      "kind": "playground",
+      "balance": 2633
+    },
+    {
+      "t": 156,
+      "kind": "tree",
+      "balance": 2718
+    },
+    {
+      "t": 168,
+      "kind": "tree",
+      "balance": 2778
+    },
+    {
+      "t": 180,
+      "kind": "tree",
+      "balance": 2872
+    },
+    {
+      "t": 192,
+      "kind": "tree",
+      "balance": 2934
+    },
+    {
+      "t": 204,
+      "kind": "tree",
+      "balance": 2996
+    },
+    {
+      "t": 216,
+      "kind": "cafe",
+      "balance": 3801
+    },
+    {
+      "t": 228,
+      "kind": "clinic",
+      "balance": 3581
+    },
+    {
+      "t": 240,
+      "kind": "cottage",
+      "balance": 3513
+    },
+    {
+      "t": 252,
+      "kind": "cottage",
+      "balance": 3409
+    },
+    {
+      "t": 264,
+      "kind": "cottage",
+      "balance": 3189
+    },
+    {
+      "t": 288,
+      "kind": "gymnasium",
+      "balance": 2741
+    },
+    {
+      "t": 300,
+      "kind": "solar",
+      "balance": 2429
+    },
+    {
+      "t": 312,
+      "kind": "busDepot",
+      "balance": 2207
+    },
+    {
+      "t": 324,
+      "kind": "busStop",
+      "balance": 2101
+    },
+    {
+      "t": 336,
+      "kind": "busStop",
+      "balance": 2222
+    },
+    {
+      "t": 348,
+      "kind": "industry",
+      "balance": 2667
+    },
+    {
+      "t": 360,
+      "kind": "townhouse",
+      "balance": 2894
+    },
+    {
+      "t": 372,
+      "kind": "townhouse",
+      "balance": 2942
+    },
+    {
+      "t": 384,
+      "kind": "townhouse",
+      "balance": 2870
+    },
+    {
+      "t": 408,
+      "kind": "fire",
+      "balance": 3393
+    },
+    {
+      "t": 420,
+      "kind": "police",
+      "balance": 3402
+    },
+    {
+      "t": 432,
+      "kind": "supermarket",
+      "balance": 3360
+    },
+    {
+      "t": 444,
+      "kind": "villa",
+      "balance": 3597
+    },
+    {
+      "t": 456,
+      "kind": "solar",
+      "balance": 3927
+    },
+    {
+      "t": 480,
+      "kind": "university",
+      "balance": 4275
+    },
+    {
+      "t": 492,
+      "kind": "tech",
+      "balance": 3841
+    },
+    {
+      "t": 504,
+      "kind": "training",
+      "balance": 5425
+    },
+    {
+      "t": 516,
+      "kind": "villa",
+      "balance": 6342
+    },
+    {
+      "t": 528,
+      "kind": "villa",
+      "balance": 6748
+    },
+    {
+      "t": 540,
+      "kind": "villa",
+      "balance": 7649
+    },
+    {
+      "t": 552,
+      "kind": "villa",
+      "balance": 8121
+    },
+    {
+      "t": 564,
+      "kind": "villa",
+      "balance": 8504
+    },
+    {
+      "t": 576,
+      "kind": "solar",
+      "balance": 9584
+    },
+    {
+      "t": 588,
+      "kind": "hospital",
+      "balance": 9757
+    },
+    {
+      "t": 600,
+      "kind": "stadium",
+      "balance": 10178
+    },
+    {
+      "t": 612,
+      "kind": "industry",
+      "balance": 14696
+    },
+    {
+      "t": 624,
+      "kind": "gymnasium",
+      "balance": 15772
+    },
+    {
+      "t": 636,
+      "kind": "solar",
+      "balance": 18265
+    },
+    {
+      "t": 648,
+      "kind": "villa",
+      "balance": 19930
+    },
+    {
+      "t": 660,
+      "kind": "villa",
+      "balance": 22671
+    },
+    {
+      "t": 672,
+      "kind": "villa",
+      "balance": 24329
+    },
+    {
+      "t": 684,
+      "kind": "villa",
+      "balance": 25725
+    },
+    {
+      "t": 696,
+      "kind": "villa",
+      "balance": 28490
+    },
+    {
+      "t": 708,
+      "kind": "industry",
+      "balance": 29804
+    },
+    {
+      "t": 720,
+      "kind": "solar",
+      "balance": 32653
+    },
+    {
+      "t": 732,
+      "kind": "school",
+      "balance": 34853
+    },
+    {
+      "t": 744,
+      "kind": "gymnasium",
+      "balance": 36582
+    },
+    {
+      "t": 756,
+      "kind": "villa",
+      "balance": 39926
+    },
+    {
+      "t": 768,
+      "kind": "villa",
+      "balance": 41869
+    },
+    {
+      "t": 780,
+      "kind": "villa",
+      "balance": 45167
+    },
+    {
+      "t": 792,
+      "kind": "solar",
+      "balance": 47289
+    },
+    {
+      "t": 804,
+      "kind": "villa",
+      "balance": 48970
+    },
+    {
+      "t": 816,
+      "kind": "villa",
+      "balance": 52305
+    },
+    {
+      "t": 840,
+      "kind": "tower",
+      "balance": 56752
+    }
+  ]
+}
