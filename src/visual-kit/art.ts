@@ -166,11 +166,11 @@ export function artwork(modelId,params={},options={}){
  tree(.6,p.length-.8,v===5?3:1,.7);
  }
  else if(['SCH','KITA','MED'].includes(f)){
- path(0,p.length-2,p.width,2);const cols=Math.ceil(Math.sqrt(p.roomCount)),n=p.roomCount;
- for(let i=0;i<n;i++){const x=.5+i%cols*3,y=.4+Math.floor(i/cols)*3;block(x,y,2.8,2.8,p.floorCount,v===2?'modern':v===4?'wood':'traditional',f==='MED'?'#e6e9de':f==='KITA'?'#e6dcb1':'#dfd7ba');}
+ path(0,p.length-2,p.width,2);const cols=Math.ceil(Math.sqrt(p.roomCount)),n=p.roomCount,rows=Math.ceil(n/cols),moduleW=Math.min(2.8,(p.width-1)/cols-.2),moduleL=Math.min(2.8,(p.length-2.4)/rows-.2);data.modelRooms=[];
+ for(let i=0;i<n;i++){const x=.5+i%cols*(moduleW+.2),y=.4+Math.floor(i/cols)*(moduleL+.2);data.modelRooms.push({x,y,width:moduleW,length:moduleL});block(x,y,moduleW,moduleL,p.floorCount,v===2?'modern':v===4?'wood':'traditional',f==='MED'?'#e6e9de':f==='KITA'?'#e6dcb1':'#dfd7ba');}
  if(v===1){const x=p.width/2,y=p.length-2;ellipse(x,y,3.5,5,6,'#eee8cd','#7b806b');line([x,y,3.5],[x+.2,y,3.8],'#4a615b',1);line([x,y,3.5],[x,y,3.15],'#4a615b',1);}
  if(v===2)solar(1,1,2,1.5,p.height+.6);
- if(v===3){for(let i=0;i<n-1;i++)path(.5+(i%cols)*3,.4+Math.floor(i/cols)*3+2.8,2.8,.2);}
+ if(v===3){for(let i=0;i<n-1;i++)path(.5+(i%cols)*(moduleW+.2),.4+Math.floor(i/cols)*(moduleL+.2)+moduleL,moduleW,.2);}
  if(v===4){tree(p.width-1,p.length-1,1,.7);shrub(1,p.length-1,.4,true);}
  if(v===5){rect(p.width-3,p.length-2.2,2.8,1.8,.1,'#709f80');line([p.width-3,p.length-1.3,.15],[p.width-.2,p.length-1.3,.15],'#e1e2c9',.7);}
  if(f!=='MED')playground(1,p.length-1.8);else{text(p.width/2,p.length-2,3,'+',16,'#b9554b');box(p.width-2,p.length-1.5,1.6,.9,.3,.7,'#e6e7dc','#bdc6c0','#eceee8');}

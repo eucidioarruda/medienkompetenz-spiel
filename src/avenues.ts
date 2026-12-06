@@ -28,10 +28,10 @@ export function planAvenue(s:City,path:GridPoint[],rotation=0){
  if(cost>s.money)return fail('Für die ganze Doppelstraße fehlt Stadtenergie.');
  return{cells,cost,error:null,replaceIds};
 }
-export function commitAvenue(s:City,plan:ReturnType<typeof planAvenue>){
+export function commitAvenue(s:City,plan:ReturnType<typeof planAvenue>,design=0){
  if(plan.error)return{error:plan.error,count:0};if(!plan.cells.length)return{error:null,count:0};
  const draft=structuredClone(s);draft.objects=draft.objects.filter(o=>!plan.replaceIds.includes(o.id));
- for(const c of plan.cells){const error=placement(draft,'avenue',c.x,c.y,c.rotation,undefined,{avenueCorner:c.avenueCorner});if(error)return{error,count:0};const o:Item={id:crypto.randomUUID(),kind:'avenue',...c,residents:0,born:s.tick,capacityScale:1,visualVariant:0,stage:2};draft.objects.push(o);}
+ for(const c of plan.cells){const error=placement(draft,'avenue',c.x,c.y,c.rotation,undefined,{avenueCorner:c.avenueCorner});if(error)return{error,count:0};const o:Item={id:crypto.randomUUID(),kind:'avenue',...c,residents:0,born:s.tick,capacityScale:1,visualVariant:0,stage:2,...(design?{design}:{})};draft.objects.push(o);}
  draft.money-=plan.cost;for(const c of plan.cells){draft.built++;if(draft.built%5===0){draft.points+=60;draft.stars++;}}
  Object.assign(s,draft);return{error:null,count:plan.cells.length};
 }
