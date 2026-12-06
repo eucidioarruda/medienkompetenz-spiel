@@ -1,3 +1,5 @@
+import {RouteSampler} from '../src/route-sampler';
+import {withCityAnalysis} from '../src/city-analysis';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -9,12 +11,12 @@ import * as cache from '../src/render-cache';
 import * as start from '../src/start-map';
 const source=readFileSync(new URL('../src/world.ts',import.meta.url),'utf8');
 const js=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.ES2020}}).outputText.replace(/^import[^\n]+\n/gm,'').replace('export class World','class World');
-const dependencies={...city,...art,...helpers,...cache,...start,Phaser:{Scene:class{}}};
+const dependencies={RouteSampler,withCityAnalysis,...city,...art,...helpers,...cache,...start,Phaser:{Scene:class{}}};
 const World=Function(...Object.keys(dependencies),js+';return World;')(...Object.values(dependencies));
 function fixture(){
  const state=city.freshCity();state.objects=[];
  const generated:any[]=[],images:any[]=[],graphics:any[]=[];
- const graphic=()=>{const calls:any[]=[];const g:any=new Proxy({calls},{get(target,key){if(key in target)return (target as any)[key];return (...args:any[])=>{calls.push([key,...args]);if(key==='generateTexture')generated.push(args);return g;};}});graphics.push(g);return g;};
+ const graphic=()=>{const calls:any[]=[];const g:any=new Proxy({calls,commandBuffer:[] as number[]},{get(target,key){if(key in target)return (target as any)[key];return (...args:any[])=>{calls.push([key,...args]);if(key==='generateTexture')generated.push(args);return g;};}});graphics.push(g);return g;};
  const world=new World(()=>state,{});world.buildings=graphic();world.root={add(){}};world.stats={operational:new Set()};
  world.make={graphics:graphic};world.add={image(x:number,y:number,key:string){const image:any={x,y,key,visible:true};for(const name of ['setOrigin','setDisplaySize','setDepth','setAlpha','setTexture','setPosition','setVisible'])image[name]=(...args:any[])=>{image[name.slice(3)]=args;if(name==='setVisible')image.visible=args[0];return image;};images.push(image);return image;}};
  const o:city.Item={id:'legacy',kind:'house',x:10,y:15,rotation:0,residents:40,born:0,capacityScale:2};state.objects=[o];
@@ -58,4 +60,13 @@ test('cache memory is bounded and falls back to the original vector artwork when
  assert.equal(generated.length,0);assert.equal(world.staticSprites.size,0);
  assert.ok(g.calls.some((c:any)=>c[0]==='fillPath'),'full cache must still draw the building');
  assert.deepEqual(state,before);
+});
+
+test('screen-sized floor picture is reused during short pans and refreshed for construction, zoom and long pans',()=>{
+ const {world,generated}=fixture();world.root={x:0,y:0,scaleX:1,add(){}};world.scale={width:800,height:600};world.ground={commandBuffer:[7,1,1],setVisible(){}};world.buildings.commandBuffer=[7,2,1];const removed:string[]=[];world.textures={remove(key:string){removed.push(key);}};
+ world.cacheFloor();assert.equal(generated.length,1);assert.deepEqual(generated[0].slice(1),[992,792]);assert.equal(world.floorImage.Depth[0],-90001);
+ world.root.x=-40;world.cacheFloor();assert.equal(generated.length,1,'small drag stays inside the prepared picture');
+ world.root.x=-200;world.cacheFloor();assert.equal(generated.length,2);assert.equal(removed.length,1);
+ world.floorRevision++;world.cacheFloor();assert.equal(generated.length,3,'new roads replace the floor picture');
+ world.root.scaleX=.2;world.cacheFloor();assert.equal(generated.length,4);assert.deepEqual(generated.at(-1).slice(1),[992,792],'zooming out never creates a city-sized bitmap');
 });

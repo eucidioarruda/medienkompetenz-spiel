@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "population": 32000,
+  "objects": 5781,
+  "notes": "CPU measurements on this machine, not browser FPS or iPad timings. No private city was read.",
+  "identicalResults": true,
+  "unchangedCityData": true,
+  "refresh": {
+    "beforeMs": 4512.982583999999,
+    "afterMs": 88.19491600000038
+  },
+  "orientation": {
+    "beforeMs": 180.49920800000018,
+    "afterMs": 1.4512909999994008
+  },
+  "route": {
+    "points": 497,
+    "samples": 10000,
+    "beforeMs": 60.782750000000306,
+    "afterMs": 0.8174589999998716
+  }
+}

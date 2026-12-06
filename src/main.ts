@@ -1,3 +1,4 @@
+import {withCityAnalysis} from './city-analysis';
 import {renderDesignChooser,renderExistingDesignChooser,constructionThumbnail} from './build-designs';
 import {MAPS,terrainAt,type Terrain} from './terrain';
 import {planTerrainChange,applyTerrainChange} from './terrain-edit';
@@ -37,7 +38,8 @@ function login(){
  app.className='welcome';app.innerHTML=`<section class="welcome-art"><a class="wordmark" href="/jogar">BAUE DEIN DORF<span>NOCH EINE RUNDE?</span></a><div class="welcome-head"><span class="eyebrow">DEINE IDEEN. DEINE KLEINE STADT.</span><h1>Aus einer Wiese<br>wird deine Welt.</h1><p>Baue Häuser, ernte Mais und bring deine Stadt zum Leuchten.</p></div><div class="town-illustration"><div class="village-island"></div><div class="art-house one">${icon('cottage')}</div><div class="art-house two">${icon('school')}</div><div class="art-house three">${icon('farm')}</div><div class="art-house four">${icon('wind')}</div><div class="art-tree">${icon('tree')}</div><div class="welcome-farmer">${farmer}</div><span class="spark s1">✦</span><span class="spark s2">★</span></div><span class="welcome-note">Ein Spiel über Städte, Wünsche und das Aufhören.</span></section><section class="login-side"><div class="login-card"><span class="small-brand">DEIN DORF WARTET AUF DICH</span><h2>Hallo, Baumeister!</h2><p>Gib deiner Stadt einen Namen. Derselbe Stadtname öffnet beim nächsten Mal deinen Spielstand.</p><form id="player-form"><label for="player-name">Name deiner Stadt</label><input id="player-name" name="username" minlength="2" autocomplete="off" placeholder="Zum Beispiel: Sonnenstadt" required><label for="map-choice">Gelände für eine neue Stadt</label><select id="map-choice">${MAPS.map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}</select><small>Bestehende Städte öffnen sich unverändert mit mehr Bauland.</small><small>Merke dir Groß- und Kleinschreibung. Alte Städte öffnen sich weiterhin mit dem bisher verwendeten Namen.</small><button class="primary wide" type="submit">Mein Dorf öffnen <span>✦</span></button><p class="form-error" id="login-error" role="alert"></p></form><div class="cloud-note"><span>☁</span><p>Deine Stadt wird auf dem Server gespeichert. Du kannst sie auf einem anderen Gerät öffnen.</p></div></div><a class="admin-link" href="/administracao">Für die Lehrkraft · Verwaltung</a></section>`;
  $('player-form').onsubmit=async e=>{e.preventDefault();const button=$('player-form').querySelector('button')!;button.disabled=true;$('login-error').textContent='';try{const result=await request('/api/player',{username:$<HTMLInputElement>('player-name').value,terrain:$<HTMLSelectElement>('map-choice').value});city=result.city;username=result.username;revision=result.revision;config=await request('/api/config');if(config.ended){$('login-error').textContent='Die Lehrkraft hat die Aktivität beendet. Deine Stadt bleibt gespeichert.';return;}if(config.epoch>city.lessonEpoch){city.lessonEpoch=config.epoch;city.lessonSeconds=0;city.taskElapsed=0;city.taskOfferUsed=false;city.nextDouble=false;}startGame();}catch(e:any){$('login-error').textContent=e.message;}finally{button.disabled=false;}};
 }
-function cards(){
+function cards(){return withCityAnalysis(city,cardsAnalysis);}
+function cardsAnalysis(){
  if(kind!==lastDesignKind){design=0;lastDesignKind=kind;}
  const groups=GROUPS[category]||[],group=groups.find(g=>g.id===subgroup)||groups[0];subgroup=group?.id||'';
  const keys=group?.kinds||[];
@@ -48,7 +50,8 @@ function cards(){
  $('catalogue').querySelectorAll<HTMLButtonElement>('[data-model-design]').forEach(b=>b.onclick=()=>{design=Number(b.dataset.modelDesign);mode='build';world?.cancel();cards();refresh();world?.paintGhost();});
 }
 
-function refresh(){
+function refresh(){if(!city)return;return withCityAnalysis(city,refreshAnalysis);}
+function refreshAnalysis(){
  if(!city||!$('population'))return;if($('orbit')){$<HTMLInputElement>('orbit').value=String(city.camera.angle||0);$('orbit-value').textContent=`${Math.round(city.camera.angle||0)}°`;}const stats=statistics(city);
  $('population').textContent=number(stats.population);$('cash').textContent=number(city.money);$('food').textContent=number(city.food);$('power').textContent=`${stats.generated}/${stats.demand}`;$('power-wrap').classList.toggle('low',!stats.powered);$('points').textContent=number(city.points);$('stars').textContent=String(city.stars);
  const ledger=economyLedger(city,stats);$('income').textContent=`+${ledger.inflow} / −${ledger.operatingCosts} · 5s`;$('cash').title=`Je 5 Sekunden: ${ledger.residentialTaxes} Wohnsteuern + ${ledger.businessRevenue} Betriebe + ${ledger.generation} Kraftwerke + ${ledger.support} Starthilfe − ${ledger.operatingCosts} Kosten`;$('food-detail').textContent=`−${stats.foodUse} je Runde`;

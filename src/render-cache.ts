@@ -9,3 +9,13 @@ export function artworkBounds(shapes:{type:string;points:number[][];rx?:number;r
 }
 /** Positions deliberately stay out of the key: identical buildings share one picture. */
 export function architectureTextureKey(geometryKey:string,facing:number,angle:number,w:number,h:number){return `${geometryKey}:${facing}:${angle}:${w}:${h}`;}
+
+/** A bounded screen-sized picture, independent of the total city area. */
+export function viewportPicture(root:{x:number;y:number;scaleX:number},screen:{width:number;height:number},margin=96){
+ const zoom=root.scaleX,left=-root.x/zoom,top=-root.y/zoom;
+ return{left:left-margin/zoom,top:top-margin/zoom,right:left+(screen.width+margin)/zoom,bottom:top+(screen.height+margin)/zoom,zoom,width:Math.ceil(screen.width+margin*2),height:Math.ceil(screen.height+margin*2)};
+}
+export function pictureCovers(picture:ReturnType<typeof viewportPicture>,root:{x:number;y:number;scaleX:number},screen:{width:number;height:number}){
+ const left=-root.x/root.scaleX,top=-root.y/root.scaleX;
+ return picture.zoom===root.scaleX&&left>=picture.left&&top>=picture.top&&left+screen.width/root.scaleX<=picture.right&&top+screen.height/root.scaleX<=picture.bottom;
+}

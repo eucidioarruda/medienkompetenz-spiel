@@ -1,0 +1,23 @@
+{
+  "actualPhaserCommandProcessor": true,
+  "reports": [
+    {
+      "state": 0,
+      "mae": 0.007221527777777778,
+      "bitmapWidth": 992,
+      "bitmapHeight": 642
+    },
+    {
+      "state": 1,
+      "mae": 0.004624305555555556,
+      "bitmapWidth": 992,
+      "bitmapHeight": 642
+    },
+    {
+      "state": 2,
+      "mae": 0.0099625,
+      "bitmapWidth": 992,
+      "bitmapHeight": 642
+    }
+  ]
+}
