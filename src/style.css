@@ -60,3 +60,19 @@
 @media(max-width:700px){.game .topbar{min-height:48px;padding:3px 6px;gap:5px}.game .resource-icon{display:none}.game .resource b{font-size:15px}.game .resource small{font-size:11px}.game .game-brand{font-size:15px}.game .achievement{display:none}.game .dock-heading #tool-name{max-width:52vw}.game .cloud{font-size:11px}.game .build-models .build-card{min-width:110px;max-width:155px}.game .build-dock{padding-bottom:3px}}
 
 .game .mini-art img,.game .design-art img{width:100%;height:100%;object-fit:contain}
+
+/* Camera actions remain reachable; overflow must not clip the expanded Ansicht panel. */
+.game .map-controls{overflow:visible;max-height:none;z-index:3;align-items:start}
+.game .map-controls-label{grid-column:1 / -1;text-align:center;background:#fffdf6de;border-radius:6px;font-size:13px;padding:2px}
+.game .map-controls #pan{grid-column:1 / -1;width:100%;font-size:14px;min-height:38px;white-space:nowrap}
+.game .map-controls #pan[aria-pressed=true]{background:#236c59;color:#fff}
+.game .map-details:not([open])>.map-extras{display:none}
+.game .map-details[open]>.map-extras{display:flex;z-index:8}
+.game .map-extras{max-height:calc(100dvh - 340px);min-height:90px;overscroll-behavior:contain}
+
+.game .build-dock>.map-extras{position:absolute;top:auto;bottom:calc(100% + 6px);right:8px;width:210px;max-height:45dvh;min-height:0;align-items:stretch;overflow:auto;z-index:8;border:1px solid #bfd4e0;box-shadow:0 4px 15px #24473725}
+.game .map-extras[hidden]{display:none!important}
+.game #category-rail #view-options{background:#dcebf2;color:#245875}
+.game #category-rail #view-options[aria-expanded=true]{background:#245875;color:#fff}
+.game .build-dock>.map-extras .orbit-label{width:100%;font-size:14px}
+.game .build-dock>.map-extras canvas{display:block;width:90px;height:90px;align-self:center;border:3px solid #fffdf6;border-radius:10px}

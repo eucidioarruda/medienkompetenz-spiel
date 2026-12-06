@@ -1,3 +1,4 @@
+import * as routing from '../src/transit-routes';
 import {RouteSampler} from '../src/route-sampler';
 import {withCityAnalysis} from '../src/city-analysis';
 import {test} from 'node:test';
@@ -11,7 +12,7 @@ import * as cache from '../src/render-cache';
 import * as start from '../src/start-map';
 const source=readFileSync(new URL('../src/world.ts',import.meta.url),'utf8');
 const js=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.ES2020}}).outputText.replace(/^import[^\n]+\n/gm,'').replace('export class World','class World');
-const dependencies={RouteSampler,withCityAnalysis,...city,...art,...helpers,...cache,...start,Phaser:{Scene:class{}}};
+const dependencies={...routing,RouteSampler,withCityAnalysis,...city,...art,...helpers,...cache,...start,Phaser:{Scene:class{}}};
 const World=Function(...Object.keys(dependencies),js+';return World;')(...Object.values(dependencies));
 function fixture(){
  const state=city.freshCity();state.objects=[];

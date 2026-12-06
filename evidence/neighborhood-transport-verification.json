@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "population": 32000,
+  "objects": 5781,
+  "busLines": 8,
+  "depotsUsed": 3,
+  "uniqueRoutes": 8,
+  "coveredStops": 20,
+  "visibleBuses": 24,
+  "localCars": 60,
+  "busCapacityBefore": 3000,
+  "busCapacityAfter": 3000,
+  "unchangedCity": true,
+  "planningMs": 166.66054100000002,
+  "note": "Synthetic CPU planning check; no private saved city or browser FPS measurement."
+}
