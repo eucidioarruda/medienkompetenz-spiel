@@ -1,4 +1,5 @@
-import {MAPS,terrainAt,planTerrainChange,applyTerrainChange,type Terrain} from './terrain';
+import {MAPS,terrainAt,type Terrain} from './terrain';
+import {planTerrainChange,applyTerrainChange} from './terrain-edit';
 import {GROUPS,groupFor} from './build-menu';
 import Phaser from 'phaser';
 import './style.css';

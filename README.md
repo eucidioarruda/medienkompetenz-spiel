@@ -157,3 +157,5 @@ Cada aumento de capacidade seleciona outra arquitetura completa, com cinco model
 Ruas duplas seguem automaticamente a direção do traçado, incluindo curvas 2×2 com duas pistas, separação central e marcações curvas. O planejamento é atômico, contabiliza apenas pistas novas, permite prolongar uma rua existente e não cobra nem recompensa novamente uma repetição da mesma curva.
 
 Verificação desta revisão: 141 testes passaram; 102 cidades existentes e 25.348 construções preservadas na cópia privada do banco. Simulação econômica de vinte minutos com tarefas iniciais concluídas em aproximadamente quatorze minutos. Pranchas de arquitetura e de curvas foram produzidas pelos métodos gráficos reais; elas não substituem o teste em navegador/iPad físico, que permanece pendente por indisponibilidade da ferramenta nesta sessão.
+
+Correção de abertura: o editor de terrenos foi separado das definições básicas do mapa para eliminar uma dependência circular que impedia a inicialização do jogo e da administração. Foram adicionadas verificações de carga em processos isolados, nas diferentes ordens de importação. Total atual: 145 testes passaram.

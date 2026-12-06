@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {CATALOG,freshCity,construct,constructLine,planLine,traceLine,footprint,itemDimensions,parseCity,terrainAt,networks,trafficRoute,upgradeBuilding,upgradeLimit,advanceDevelopment,residentialCapacity,undoLayout,type City,type Kind} from '../src/city';
-import {planTerrainChange,applyTerrainChange} from '../src/terrain';
+import {planTerrainChange,applyTerrainChange} from '../src/terrain-edit';
 function empty(){const s=freshCity();s.objects=[];s.money=100000;s.maxPopulation=10000;s.guideComplete=true;return s;}
 function put(s:City,k:Kind,x:number,y:number){const r=construct(s,k,x,y);assert.equal(r.error,undefined,r.error);return s.objects.at(-1)!;}
 function grow(s:City,o:City['objects'][number]){assert.equal(upgradeBuilding(s,o),null);for(let n=0;n<20;n++)advanceDevelopment(s);}
