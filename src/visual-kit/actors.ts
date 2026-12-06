@@ -8,11 +8,11 @@ export function fleetPhaseClock(route:RoutePoint[],slot:number,count:number,spee
  for(let n=0;n<route.length-1;n++){const a=route[n],b=route[n+1],segment=Math.hypot(b.x-a.x,b.y-a.y);clock+=a.dwell||0;if(distance<=segment&&segment>0)return clock+distance/speed;clock+=segment/speed;distance-=segment;}return clock;
 }
 export function vehicleLanePoint(p:MovingPoint,lane=.25){const length=Math.hypot(p.dx,p.dy)||1;return{...p,x:p.x-p.dy/length*lane,y:p.y+p.dx/length*lane};}
-export function vehicleCanAdvance(candidate:FleetPoint,others:FleetPoint[],minimumGap=1.15){
+export function vehicleCanAdvance(candidate:FleetPoint,others:FleetPoint[],minimumGap=1.15,junctions:Point[]=[]){
  const l=Math.hypot(candidate.dx,candidate.dy)||1,hx=candidate.dx/l,hy=candidate.dy/l;
  return !others.some(other=>{if(other.id===candidate.id)return false;const dx=other.x-candidate.x,dy=other.y-candidate.y,distance=Math.hypot(dx,dy),ol=Math.hypot(other.dx,other.dy)||1,dot=(hx*other.dx+hy*other.dy)/ol,ahead=dx*hx+dy*hy,lateral=Math.abs(dx*hy-dy*hx);
   if(dot>.7&&lateral<.22&&ahead>-.02&&ahead<minimumGap)return ahead>.02||candidate.id>other.id;
-  if(Math.abs(dot)<.7&&distance<.7)return candidate.id>other.id;
+  if(Math.abs(dot)<.7&&distance<.7){const committed=junctions.find(j=>Math.hypot(candidate.x-j.x,candidate.y-j.y)<.85);if(committed&&Math.hypot(other.x-committed.x,other.y-committed.y)>=.85)return false;return candidate.id>other.id;}
   return false;
  });
 }
@@ -28,3 +28,28 @@ export function pavementActorDepth(point:Point,nearby:{x:number;y:number;w:numbe
 }
 
 export function educationActorProfile(kind:string){if(kind==='library')return{role:'visitor' as const,scale:.46,adult:true};if(kind==='university'||kind==='hochschule')return{role:'student' as const,scale:.48,adult:true};if(kind==='training')return{role:'trainee' as const,scale:.46,adult:true};return{role:'child' as const,scale:.36,adult:false};}
+
+/** A representative fleet keeps short streets usable without changing passenger capacity. */
+export function visibleFleetSize(route:RoutePoint[],available:number,minimumGap=3){
+ if(available<=0||route.length<2)return 0;
+ const edges=new Set<string>();let length=0;
+ for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i],pa=`${a.x},${a.y}`,pb=`${b.x},${b.y}`,key=pa<pb?pa+'|'+pb:pb+'|'+pa;if(edges.has(key))continue;edges.add(key);length+=Math.hypot(b.x-a.x,b.y-a.y);}
+ return Math.min(Math.floor(available),8,Math.max(1,Math.floor(length/(minimumGap*2))));
+}
+/** Red lights stop traffic at the entry line; committed vehicles always clear the crossing. */
+export function intersectionHold(vehicle:FleetPoint,others:FleetPoint[],junctions:Point[],green:(junction:Point)=>boolean){
+ const l=Math.hypot(vehicle.dx,vehicle.dy)||1,hx=vehicle.dx/l,hy=vehicle.dy/l;
+ for(const junction of junctions){const dx=junction.x-vehicle.x,dy=junction.y-vehicle.y,ahead=dx*hx+dy*hy,lateral=Math.abs(dx*hy-dy*hx);
+  if(ahead<.85||ahead>1.55||lateral>.45)continue;
+  if(!green(junction))return true;
+  if(others.some(other=>other.id!==vehicle.id&&Math.hypot(other.x-junction.x,other.y-junction.y)<.8))return true;
+ }
+ return false;
+}
+
+export function pedestrianCrossingAhead(vehicle:MovingPoint,walker:MovingPoint){
+ const l=Math.hypot(vehicle.dx,vehicle.dy)||1,wl=Math.hypot(walker.dx,walker.dy)||1;
+ if(Math.abs((vehicle.dx*walker.dx+vehicle.dy*walker.dy)/(l*wl))>.6)return false;
+ const dx=walker.x-vehicle.x,dy=walker.y-vehicle.y,ahead=(dx*vehicle.dx+dy*vehicle.dy)/l,lateral=Math.abs(dx*vehicle.dy-dy*vehicle.dx)/l;
+ return ahead>0&&ahead<.85&&lateral<.26;
+}
