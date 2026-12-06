@@ -1,3 +1,4 @@
+import {cityPlayHours,CITY_PAUSE_MESSAGE} from './play-hours';
 import {freshCity,parseCity} from '../src/city';
 import {defaultLesson,lessonDurations} from '../src/lesson';
 export type DB={prepare(sql:string):any;batch(queries:any[]):Promise<any[]>};
@@ -15,18 +16,19 @@ async function session(req:Request,env:Env,role:string){const token=cookie(req,r
 async function startSession(req:Request,env:Env,subject:string,role:string){const token=hex(crypto.getRandomValues(new Uint8Array(32)));await env.DB.prepare('INSERT INTO sessions(token_hash,subject,role,expires_at) VALUES(?,?,?,?)').bind(await digest(token),subject,role,Date.now()+8*3600000).run();const secure=new URL(req.url).protocol==='https:'?'; Secure':'';return `${role==='admin'?'dorf_admin':'dorf_player'}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${secure}`;}
 async function limit(env:Env,key:string,max:number,seconds:number){const now=Date.now();const row=await env.DB.prepare('INSERT INTO attempts(key,count,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count = CASE WHEN expires_at < ? THEN 1 ELSE count + 1 END, expires_at = CASE WHEN expires_at < ? THEN excluded.expires_at ELSE expires_at END RETURNING count').bind(key,now+seconds*1000,now,now).first();return row.count<=max;}
 async function body(req:Request){if(!req.headers.get('Content-Type')?.startsWith('application/json'))throw Error('type');if(Number(req.headers.get('Content-Length')||0)>1000000)throw Error('size');const text=await req.text();if(text.length>1000000)throw Error('size');return JSON.parse(text);}
-export async function api(req:Request,env:Env):Promise<Response>{
+export async function api(req:Request,env:Env,now=Date.now()):Promise<Response>{
  const url=new URL(req.url),path=url.pathname;
  try{
  if(!env.DB)return json({error:'Speicherdienst ist noch nicht verfügbar.'},503);
  if(!['GET','HEAD'].includes(req.method)&&req.headers.get('Origin')!==url.origin)return json({error:'Diese Anfrage ist nicht erlaubt.'},403);
- if(path==='/api/config'&&req.method==='GET'){const row=await env.DB.prepare('SELECT * FROM lesson_config WHERE id = 1').first();return json(row?{minutes:row.minutes,paused:!!row.paused,ended:!!row.ended,limitAction:row.limit_action||'pause',taskTimers:!!row.task_timers,epoch:row.epoch}:defaultLesson);}
+ if(path==='/api/config'&&req.method==='GET'){const row=await env.DB.prepare('SELECT * FROM lesson_config WHERE id = 1').first();return json({...(row?{minutes:row.minutes,paused:!!row.paused,ended:!!row.ended,limitAction:row.limit_action||'pause',taskTimers:!!row.task_timers,epoch:row.epoch}:defaultLesson),...cityPlayHours(now)});}
  if(path==='/api/health')return json({ok:true,storage:'server'});
  if(path==='/api/fox/config'&&req.method==='GET'){
  const row=await env.DB.prepare('SELECT paused,updated_at FROM fox_config WHERE id = 1').first();
  return json({paused:!!row?.paused,updatedAt:row?.updated_at||0},200,{'Access-Control-Allow-Origin':'*'});
  }
  if(path==='/api/player'&&req.method==='POST'){
+ if(cityPlayHours(now).cityNightPaused)return json({error:CITY_PAUSE_MESSAGE},423);
  const b=await body(req),name=b.username;if(typeof name!=='string'||name.length<2||name!==name.trim()||!/^[\p{L}\p{N} _.-]+$/u.test(name))return json({error:'Mindestens 2 Zeichen: Buchstaben, Zahlen, Leerzeichen, Punkt oder Strich. Keine Leerzeichen am Rand.'},400);
  const key='player:'+await digest(req.headers.get('CF-Connecting-IP')||'local');if(!await limit(env,key,40,60))return json({error:'Bitte warte einen Moment.'},429);
  const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO players(id,username,city,revision,updated_at) VALUES(?,?,?,0,?) ON CONFLICT(username) DO NOTHING').bind(id,name,JSON.stringify(freshCity(['land','river','island'].includes(b.terrain)?b.terrain:'land')),Date.now()).run();
@@ -35,7 +37,7 @@ export async function api(req:Request,env:Env):Promise<Response>{
  }
  if(path==='/api/city'){
  const auth=await session(req,env,'player');if(!auth)return json({error:'Bitte melde dich mit deinem Stadtnamen an.'},401);
- if(req.method==='GET'){const row=await env.DB.prepare('SELECT username,city,revision,updated_at FROM players WHERE id = ?').bind(auth.subject).first();if(!row)return json({error:'Die gespeicherte Stadt wurde nicht gefunden.'},404);const restored=parseCity(row.city);if(!restored)return json({error:'Der gespeicherte Spielstand konnte nicht geöffnet werden. Er wurde nicht verändert. Bitte frage deine Lehrkraft.'},500);return json({username:row.username,city:restored,revision:row.revision,updatedAt:row.updated_at});}
+ if(req.method==='GET'){if(cityPlayHours(now).cityNightPaused)return json({error:CITY_PAUSE_MESSAGE},423);const row=await env.DB.prepare('SELECT username,city,revision,updated_at FROM players WHERE id = ?').bind(auth.subject).first();if(!row)return json({error:'Die gespeicherte Stadt wurde nicht gefunden.'},404);const restored=parseCity(row.city);if(!restored)return json({error:'Der gespeicherte Spielstand konnte nicht geöffnet werden. Er wurde nicht verändert. Bitte frage deine Lehrkraft.'},500);return json({username:row.username,city:restored,revision:row.revision,updatedAt:row.updated_at});}
  if(req.method==='PUT'){const b=await body(req),city=parseCity(b.city);if(!city||!Number.isSafeInteger(b.revision))return json({error:'Dieser Spielstand ist nicht gültig.'},400);
  const result=await env.DB.prepare('UPDATE players SET city = ?, revision = revision + 1, updated_at = ? WHERE id = ? AND revision = ?').bind(JSON.stringify(city),Date.now(),auth.subject,b.revision).run();if(!result.meta.changes)return json({error:'Diese Stadt wurde auf einem anderen Gerät geändert. Bitte neu laden.'},409);return json({revision:b.revision+1,saved:true});}
  }

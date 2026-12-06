@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {api,passwordHash,type Env} from '../../server/api.ts';
+import {api as realApi,passwordHash,type Env} from '../../server/api.ts';
 import {openDB} from '../../server/local-db.mjs';
+const api=(req:Request,env:Env)=>realApi(req,env,Date.parse('2026-12-06T11:00:00Z'));
 const origin='https://city.example';
 async function setup(){const DB=openDB(':memory:'),env:Env={DB,ADMIN_BOOTSTRAP_HASH:await passwordHash('test-only-password'),ADMIN_EMAIL:'teacher@example.test',ADMIN_USERNAME:'professor'};return env;}
 async function call(env:Env,path:string,body?:any,cookie='',method=body?'POST':'GET'){return api(new Request(origin+path,{method,headers:{Origin:origin,...(body?{'Content-Type':'application/json'}:{}),...(cookie?{Cookie:cookie}:{})},body:body?JSON.stringify(body):undefined}),env);}
