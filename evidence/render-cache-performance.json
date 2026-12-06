@@ -1,0 +1,54 @@
+{
+  "note": "Native Canvas comparison of static drawing only; not browser FPS or iPad timings.",
+  "greatestPixelDifference": 0.3835456081081081,
+  "results": [
+    {
+      "kind": "house",
+      "design": 2,
+      "facing": 0,
+      "angle": 0,
+      "vectorCommands": 2469,
+      "pixelMeanAbsoluteDifference": 0.1662027027027027,
+      "frames": 100,
+      "vectorMs": 52.04645900000003,
+      "rasterMs": 1.4269580000000133,
+      "staticDrawingSpeedup": 36.473714713396994
+    },
+    {
+      "kind": "school",
+      "design": 3,
+      "facing": 1,
+      "angle": 90,
+      "vectorCommands": 2937,
+      "pixelMeanAbsoluteDifference": 0.002197635135135135,
+      "frames": 100,
+      "vectorMs": 47.50595899999996,
+      "rasterMs": 2.202666000000022,
+      "staticDrawingSpeedup": 21.567481860617765
+    },
+    {
+      "kind": "villa",
+      "design": 1,
+      "facing": 2,
+      "angle": 180,
+      "vectorCommands": 4717,
+      "pixelMeanAbsoluteDifference": 0.3835456081081081,
+      "frames": 100,
+      "vectorMs": 86.22837499999991,
+      "rasterMs": 2.802291000000082,
+      "staticDrawingSpeedup": 30.7706712115185
+    },
+    {
+      "kind": "police",
+      "design": 4,
+      "facing": 3,
+      "angle": 270,
+      "vectorCommands": 1312,
+      "pixelMeanAbsoluteDifference": 0.2096722972972973,
+      "frames": 100,
+      "vectorMs": 24.416082999999958,
+      "rasterMs": 1.7091249999999718,
+      "staticDrawingSpeedup": 14.285721056096166
+    }
+  ]
+}

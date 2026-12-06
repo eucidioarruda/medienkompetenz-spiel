@@ -26,3 +26,37 @@
 .design-chooser{border-top:1px solid #d5e3e7;margin-top:4px;padding-top:5px}.design-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 2px 3px}.design-heading strong{font-size:14px;color:#245875}.design-heading small{font-size:12px;color:#57747e}.design-options{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scroll-snap-type:x proximity}.design-card{display:flex;align-items:center;gap:6px;min-width:170px;max-width:205px;flex-shrink:0;text-align:left;border:2px solid #d4e2e8;background:#f0f7fa;padding:4px 7px;box-shadow:none;scroll-snap-align:start}.design-card[aria-pressed=true]{border-color:#3e7da4;background:#e0eff8}.design-card>span:last-child{font-size:13px;font-weight:650;line-height:1.2}.design-art{width:64px;height:53px;display:block;flex-shrink:0}.design-art svg{width:100%;height:100%;object-fit:contain}.design-card:disabled{opacity:.55}.focus-board .design-chooser{display:none}@media(max-width:700px){.design-heading{display:block}.design-heading small{display:none}.design-card{min-width:147px;max-width:170px}.design-art{width:51px;height:45px}.build-card{min-height:50px}.mini-art{height:42px;width:50px}.build-subtabs{padding-bottom:3px}}
 
 .existing-design-chooser{margin:16px 0}.existing-design-chooser .design-heading{display:block}.existing-design-chooser .design-heading small{display:block;font-size:14px;margin-top:4px}.existing-design-chooser .design-options{flex-wrap:wrap;overflow:visible}.existing-design-chooser .design-card{flex:1 1 155px;max-width:none}.existing-design-chooser p{font-size:14px}
+
+/* Map first: two slim, horizontally scrollable browsing rows; drawings on demand. */
+.game .build-dock{position:relative;padding:4px 8px 6px;min-width:0;z-index:4}
+.game .dock-heading{padding:0 2px 3px;min-height:20px;gap:8px}
+.game .dock-heading #tool-name{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.game #category-rail{position:static;width:auto;max-width:100%;height:34px;padding:0;display:flex;flex-direction:row;gap:4px;overflow-x:auto;overflow-y:hidden;border:0;border-radius:0;background:transparent;box-shadow:none;scrollbar-width:thin}
+.game #category-rail button{flex:0 0 auto;flex-direction:row;min-height:32px;padding:3px 9px;font-size:14px;gap:4px;white-space:nowrap;border-radius:8px}
+.game #category-rail button>span{font-size:16px}
+.game .catalogue{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scroll-snap-type:x proximity;padding:3px 0 0;max-width:100%}
+.game .build-subtabs,.game .build-models{display:flex;align-items:center;flex:0 0 auto;overflow:visible;gap:5px;padding:0}
+.game .build-subtabs{padding-right:7px;border-right:1px solid #c6d9df}
+.game .build-subtabs button{font-size:14px;min-height:38px;padding:5px 8px;white-space:nowrap}
+.game .build-models .build-card{flex:0 0 auto;min-height:48px;min-width:118px;max-width:165px;padding:3px 7px;gap:5px;border-radius:9px;scroll-snap-align:start}
+.game .build-card .mini-art{width:37px;height:39px;flex-shrink:0}
+.game .build-card .card-label{font-size:14px;line-height:1.15}.game .build-card small{font-size:12px;line-height:1.2}
+.game .design-toggle{min-height:40px;padding:5px 10px;flex:0 0 auto;font-size:14px;background:#dcebf2;border:1px solid #a8c9da;white-space:nowrap}
+.game .build-dock .design-chooser{position:absolute;bottom:calc(100% + 6px);left:8px;right:8px;background:#f5fafc;border:1px solid #bfd4e0;border-radius:13px;box-shadow:0 4px 15px #24473720;padding:9px;max-height:40vh;overflow:auto;z-index:8}
+.game .build-dock .design-options{flex-wrap:nowrap;overflow-x:auto}.game .build-dock .design-heading strong{font-size:14px}
+.game .mission-panel.compact{left:8px;top:8px;width:min(290px,calc(100% - 135px));max-height:64px;padding:8px 10px}
+.game .mission-panel.compact:not(.expanded)>p,.game .mission-panel.compact:not(.expanded) .prize-pill{display:none}
+.game .mission-panel.compact.expanded{max-height:calc(100% - 120px)}
+.game .world-tools{left:8px;right:8px;bottom:34px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;pointer-events:auto;background:transparent}
+.game .world-tools button{flex:0 0 auto;min-height:38px;padding:5px 9px;font-size:14px;white-space:nowrap}
+.game .map-controls{top:8px;right:8px;display:grid;grid-template-columns:38px 38px;gap:4px}
+.game .map-controls>button{width:38px;min-height:38px;font-size:22px}
+.game .map-details{grid-column:1 / -1;position:relative}
+.game .map-details summary{cursor:pointer;min-height:36px;border-radius:9px;background:#fffdf6ed;padding:8px;font-size:14px;text-align:center;list-style:none}
+.game .map-details summary::-webkit-details-marker{display:none}
+.game .map-extras{display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-height:calc(100dvh - 270px);overflow-y:auto;background:#fffdf6f5;padding:6px;border-radius:10px;position:absolute;top:40px;right:0;width:150px;z-index:5}
+.game .map-extras button{font-size:14px;min-height:38px;padding:5px 8px}.game .map-extras canvas{width:90px;height:90px}.game .map-extras .orbit-label{width:132px}
+.game.focus-board #category-rail,.game.focus-board .catalogue,.game.focus-board .design-chooser,.game.focus-board .world-tools,.game.focus-board .mission-panel{display:none}
+@media(max-width:700px){.game .topbar{min-height:48px;padding:3px 6px;gap:5px}.game .resource-icon{display:none}.game .resource b{font-size:15px}.game .resource small{font-size:11px}.game .game-brand{font-size:15px}.game .achievement{display:none}.game .dock-heading #tool-name{max-width:52vw}.game .cloud{font-size:11px}.game .build-models .build-card{min-width:110px;max-width:155px}.game .build-dock{padding-bottom:3px}}
+
+.game .mini-art img,.game .design-art img{width:100%;height:100%;object-fit:contain}
