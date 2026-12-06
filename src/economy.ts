@@ -1,6 +1,6 @@
 import {CATALOG,statistics,buildingScale,jobDemand,type City,type Kind} from './city';
 export const ECONOMY_PULSE_SECONDS=5;
-export const BUSINESS_REVENUE:Partial<Record<Kind,number>>={farm:10,cafe:6,butcher:8,bakery:8,shop:16,supermarket:35,mall:90,industry:110,tech:200,research:240,market:22,recycling:30};
+export const BUSINESS_REVENUE:Partial<Record<Kind,number>>={farm:10,cafe:6,butcher:8,bakery:8,shop:16,supermarket:35,mall:90,industry:110,tech:200,research:240,market:22,recycling:30,carFactory:150,chemicalFactory:175,harbor:25};
 export function economyLedger(s:City,a=statistics(s)){
  const seconds=s.economySeconds||0,support=seconds<300?15:seconds<600?10:seconds<1200?5:0;
  const happinessFactor=.85+a.happiness*.0035;

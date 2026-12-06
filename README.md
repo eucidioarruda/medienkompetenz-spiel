@@ -122,10 +122,26 @@ A publicação do jogo usa Cloudflare Workers e o banco D1 existente. A configur
 
 ## Verificação e limites
 
-Os resultados atuais acompanham o código em `evidence/testes-bairros.txt`. Há testes de conexão inicial, emprego sem duplicação, ampliação proporcional, reformas salvas, destruição e reconstrução, cobertura, linhas ferroviárias, integração de transportes, orientação, conflitos entre salvamentos e proteção contra substituição de cidades ilegíveis.
+Os resultados atuais acompanham o código em `evidence/testes-expansao.txt`. Há testes de conexão inicial, emprego sem duplicação, ampliação proporcional, reformas salvas, destruição e reconstrução, cobertura, linhas ferroviárias, integração de transportes, orientação, conflitos entre salvamentos e proteção contra substituição de cidades ilegíveis.
 
-A compatibilidade foi conferida em cópias privadas de 96 cidades existentes, com 23.416 objetos: posições, identificadores, moradores, recursos, pontos, missões, câmera e tempo foram preservados, sem escrever no banco de produção. Nenhum dado individual dessas cidades acompanha o repositório.
+A compatibilidade foi conferida em cópias privadas de 101 cidades existentes, com 25.198 objetos: posições, identificadores, moradores, recursos, pontos, missões, câmera e tempo foram preservados, sem escrever no banco de produção. Nenhum dado individual dessas cidades acompanha o repositório.
 
 Uma simulação de regras de vinte minutos continua disponível com `node --import tsx scripts/economy-playthrough.mjs`. Ela respeita construção paga, conexão inicial, população, trabalho, alimentos e desbloqueios. Não representa o tempo de leitura ou o comportamento de uma criança.
 
 A calibração requer acompanhamento em sala. Safari/iPad físico, pinça real, carga de turma e sessões longas em aparelhos antigos ainda precisam de ensaio. A simulação econômica e de transporte é educativa e agregada; o servidor valida estrutura, sessão e revisão, mas não é um sistema competitivo com validação autoritativa de cada ação. A reflexão final não coleta respostas individuais.
+
+## Expansão da cidade — dezembro de 2026
+
+- Menu com categorias e subabas: saúde, educação, segurança, limpeza, moradia, indústria, comércio, água, energia e modos de transporte. Montessori-Schule, Kita e Hochschule têm modelos próprios.
+- Todas as cidades existentes abrem em 128 × 128 campos sem mover construções. Apenas cidades novas escolhem planície, rio ou costa com ilha maior que um sexto do mapa. Selecionar outro terreno ao entrar numa cidade antiga não modifica seu mapa.
+- Água começa no reservatório ou torre e chega à rua diretamente ou por tubulação. As ruas distribuem água ao bairro. Edificações antigas mantêm a compatibilidade de abastecimento; novas moradias precisam de água.
+- A capacidade de energia é distribuída por proximidade à fonte; prédios sem atendimento ficam escurecidos e sinalizados.
+- Demografia: 7% Kita, 8% Grundschule, 15% ensino secundário, 10% ensino superior, 50% procuram emprego e 10% são demais moradores. Arredondamentos preservam o total. Alta tecnologia requer universidade ou Hochschule, sem remover empresas já salvas.
+- Passeios e pedestres separados das faixas de veículos, travessias e verificação de passagem de pedestres. Veículos mais detalhados, ônibus articulados e formações ferroviárias ampliadas por melhorias locais.
+- Pontes de viga, arco e suspensão mantêm o nível da rua. Trilhos e infraestrutura podem cruzar sobre pontes. Portos liberam barcos de passageiros, alimentos e resíduos com rotas reais sobre a água. A logística marítima é agregada por rodada.
+- Reformas mantêm o mesmo lote e alteram os modelos. O estádio percorre quatro etapas até arquibancadas, cobertura e estacionamento. Mais capacidade para moradia, ensino, segurança, prisão e transporte.
+- Vidro e lixo são estoques reais; coleta, reciclagem e retorno de garrafas os reduzem. A cidade mostra motivos de insatisfação, pressão de transporte e sugestões acionáveis.
+- Objetivos contínuos após as nove missões: população, ensino, passageiros, áreas verdes e empregos. Cada meta fica salva, paga uma vez e abre a seguinte. Não há aumento artificial dos estoques por ausência do jogador.
+- Administração mostra o tempo ativo acumulado; pausas, janelas ocultas e novas rodadas não zeram o total. Para cidades antigas, o histórico acumulado da simulação é o ponto inicial.
+
+Verificação: 126 testes automatizados, compatibilidade de todas as 101 cidades na cópia privada do banco, simulação de 20 minutos (tarefas iniciais concluídas em aproximadamente 14 minutos) e pranchas renderizadas com os mesmos métodos gráficos do jogo. As pranchas não são capturas de navegador. A ferramenta de teste em navegador não está disponível nesta sessão; o ensaio visual no Safari/iPad físico continua pendente. Nenhum dado individual das cidades foi incluído nos artefatos públicos.

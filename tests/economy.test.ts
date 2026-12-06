@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {advanceEconomy,economyLedger} from '../src/economy';
 import {freshCity,construct,CATALOG,statistics,finishMission,parseCity,cityNeeds,needLocations,type Kind,type City} from '../src/city';
-const empty=()=>{const s=freshCity();s.objects=[];delete s.electricityRules;s.guideComplete=true;s.money=10000;s.maxPopulation=6000;return s;};
+const empty=()=>{const s=freshCity();s.objects=[];delete s.electricityRules;delete s.waterRules;s.guideComplete=true;s.money=10000;s.maxPopulation=6000;return s;};
 function put(s:City,k:Kind,x:number,y:number){assert.equal(construct(s,k,x,y).error,undefined);return s.objects.at(-1)!;}
 function pulse(s:City){let result=null;for(let n=0;n<5;n++)result=advanceEconomy(s);return result!;}
 test('Stadtenergie arrives every five active seconds and not before',()=>{const s=empty(),start=s.money;for(let n=0;n<4;n++)assert.equal(advanceEconomy(s),null);assert.equal(s.money,start);assert.equal(advanceEconomy(s)!.net,15);assert.equal(s.money,start+15);});
