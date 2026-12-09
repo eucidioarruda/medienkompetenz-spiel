@@ -240,3 +240,16 @@ A água deixou de ser requisito para o jogo original, tanto em cidades novas qua
 Energia e ligação à rua continuam sendo necessárias; alimentação, emprego e serviços mantêm suas regras anteriores. Reservatórios, torres e tubulações existentes permanecem no mapa e no salvamento, com os mesmos modelos e melhorias, como construções opcionais. Rios, ilhas, pontes, portos e barcos continuam usando a água do terreno normalmente. Os campos legados de abastecimento continuam aceitos no formato salvo, sem migração nem alteração direta do banco.
 
 Verificação: **221 testes passaram**, incluindo crescimento com energia e sem água nas duas formas de cidade, satisfação sem penalidade hídrica, qualidade residencial, guia inicial e preservação de construções opcionais e progresso. A prévia no navegador foi conferida com uma cidade sintética mantida apenas em memória: após conectar a energia, a orientação exibida foi **3 · Die ersten Familien**. A imagem local está em `evidence/energia-sem-agua.jpg`. Nenhuma cidade real foi lida ou exportada nessa conferência.
+
+
+## Construção livre, ideias opcionais e barcos de passageiros
+
+Reservatórios, torres de água e tubulações saíram do catálogo. Os objetos antigos continuam nos mapas e nos salvamentos, com modelos, capacidades e progresso preservados; não consomem energia nem manutenção e não iniciam ampliações automáticas. Nenhuma migração ou alteração direta do banco foi necessária.
+
+O início orienta somente geração elétrica e ligação à rua. Depois disso, não há bloqueios de construção por população, missão ou universidade. Custos, terreno, conexão elétrica e funcionamento dos serviços continuam sendo simulados. A operação ferroviária depende da rede e de estações conectadas, sem o antigo limite de mil habitantes.
+
+“Nächste Schritte” é um botão discreto que abre ideias voluntárias. As ideias se renovam mesmo quando ignoradas; não abrem automaticamente painéis, não interrompem a partida com prêmios e não encerram uma atividade por tempo esgotado. A opção administrativa de tempo das ideias mostra apenas o tempo decorrido. O limite de aula, os controles da professora e a pausa diária permanecem.
+
+Verkehr → Boote & Fähren oferece Kleines Personenboot (10 passageiros), Katamaran (100) e Personenfähre (400). Melhorias multiplicam essas capacidades. Os barcos precisam de água navegável e porto conectado; os modelos e melhorias de barcos já salvos permanecem válidos. O barco pequeno tem cinco desenhos próprios e escala visual menor.
+
+Verificação: **226 testes passaram** e a compilação TypeScript e de produção foi concluída. Testes cobrem preservação exata dos objetos legados, liberdade após eletricidade, capacidades e rotas dos barcos, melhorias antigas e rotação das ideias sem modificar o salvamento. A conferência em navegador usou apenas uma cidade sintética em memória: catálogo sem água, ferramenta elétrica correta, ideias recolhidas e três opções de barcos com capacidades visíveis. Evidência local: `evidence/livre-barcos.jpg`. Nenhuma cidade privada foi lida ou exportada; iPad físico não foi testado.

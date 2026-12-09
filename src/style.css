@@ -76,3 +76,13 @@
 .game #category-rail #view-options[aria-expanded=true]{background:#245875;color:#fff}
 .game .build-dock>.map-extras .orbit-label{width:100%;font-size:14px}
 .game .build-dock>.map-extras canvas{display:block;width:90px;height:90px;align-self:center;border:3px solid #fffdf6;border-radius:10px}
+
+/* Ideas are available on request; the board stays free of task pressure. */
+.game #suggest-tool{background:transparent;color:#496b60;border:1px solid #b8cdbf;box-shadow:none;font-size:13px;font-weight:600}
+.game .quiet-ideas{background:#f8fbf8;border:1px solid #c8d8cf;box-shadow:0 3px 12px #294f3b12}
+.game .quiet-ideas .prize-pill,.game .quiet-ideas .next-unlock{display:none!important}
+.game .quiet-ideas #task-clock{display:block;font-size:13px;line-height:1.4;margin:12px 0}
+.game .quiet-ideas #idea-build{font-size:14px;min-height:38px}
+.game .quiet-ideas .mentor-head{padding-right:72px}
+
+.game .build-card small{white-space:normal}

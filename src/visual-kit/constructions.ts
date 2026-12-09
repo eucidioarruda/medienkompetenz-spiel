@@ -2,7 +2,7 @@
 // Original function-specific extensions to the Meine Mathe-Stadt architecture kit.
 // The menu and the 360° city renderer consume these same three-dimensional primitives.
 export const LINEAR=['road','avenue','dirt','rail','tramTrack','powerLine','waterPipe'];
-export const BOAT_TYPES=['ferry','catamaran','cargoBoat','wasteBoat'];
+export const BOAT_TYPES=['smallBoat','ferry','catamaran','cargoBoat','wasteBoat'];
 const buildings=['police','fire','prison','clinic','hospital','supermarket','mall','shop','cafe','butcher','bakery','market','industry','carFactory','chemicalFactory','tech','research','university','hochschule','training','library','townHall','busDepot','tramDepot','trainStation','hbf','harbor','wasteDepot','recycling','energyCenter','coal'];
 const names={
  police:['Nachbarschaftswache','Wache mit Streifenhof','Wache mit Innenhof','Gläserne Stadtwache','Polizeicampus'],
@@ -24,6 +24,7 @@ const names={
  flowerPark:['Rosengarten','Sternbeete','Blumen mit Brunnen','Pergolagarten','Botanischer Garten'],
  playground:['Schaukelplatz','Rutschenplatz','Kletterplatz','Spielhof mit Wippe','Abenteuerplatz'],
  stadium:['Bolzplatz','Vereinsplatz','Stadtstadion','Arena mit Parkplatz','Überdachte Fußballarena'],
+ smallBoat:['Offenes Personenboot','Boot mit Sonnendach','Kleines Kajütboot','Sportliches Personenboot','Boot mit Heckbank'],
  ferry:['Kleine Stadtfähre','Fähre mit Sonnendeck','Zweideckfähre','Panoramafähre','Fähre mit Dachterrasse'],
  catamaran:['Zwillingsrumpf','Katamaran mit Sonnensegel','Panoramak atamaran'.replace(' ','') ,'Katamaran mit Bugdeck','Zweideckkatamaran'],
  cargoBoat:['Offenes Frachtschiff','Frachter mit Ladebucht','Kühlfrachtschiff','Frachter mit Ladekran','Frachter mit zwei Buchten'],
@@ -118,6 +119,14 @@ export function constructionGeometry(kind,design=0,options={}){
   rect(.1,.1,7.8,7.8,.01,'#c2c9b3');const spots=[[[.6,2],[2.9,2],[5.2,2]],[[.7,1],[3,1],[5.3,1],[3,4]],[[.7,1],[4.4,1],[.7,4.2],[4.4,4.2]],[[.5,1],[2.8,2.4],[5.1,3.8]],[[.5,.7],[2.8,.7],[5.1,.7],[1.6,4],[4,4]]][v];for(const [n,[x,y]]of spots.entries()){box(x,y,1.8,1.4,0,1.7,['#8aa481','#b5a979','#b6c4b8'][n%3],'#799689','#bbc9ac');ellipse(x+.9,y+1.42,1.2,4.5,2,'#587c6c');line([x+.7,y+1.43,.5],[x+1.1,y+1.43,.8],'#dae0c3',1);}if(v===1||v===4)rect(.3,.4,7.1,2.8,2.5,'#a4bca7');}
  else if(['bridge','archBridge','suspensionBridge'].includes(kind)){
   box(0,.4,8,7.2,-.25,.25,'#aebeb8','#8ca69f',kind==='bridge'?'#b8a17c':'#b8c8c3');line([0,4,.02],[8,4,.02],'#e8e7d0',.7);for(let y of [.5,7.5]){for(let x of [.4,3.8,7.6]){line([x,y,.02],[x,y,.95],'#93aaa3',.8);line([x,y,-.15],[x,y,-1.7],'#9fb5a6',2);}line([0,y,.95],[8,y,.95],'#99afa4',1.3);if(kind==='archBridge'||v===2){for(let span=0;span<(v===1?2:1);span++){const a=span*(v===1?4:8),length=v===1?4:8;for(let n=0;n<16;n++){const t=n/16,u=(n+1)/16;line([a+t*length,y,Math.sin(t*Math.PI)*(v===4?3.5:2.5)],[a+u*length,y,Math.sin(u*Math.PI)*(v===4?3.5:2.5)],'#bac9bb',2);}}}if(kind==='suspensionBridge'||v===3){for(let x of [1.2,6.8]){line([x,y,0],[x,y,v===4?4.8:4],'#a0bdc0',2);for(let xx of [2.4,4,5.6])line([x,y,4],[xx,y,.1],'#789ca5',.7);}}if(v===1){for(let x=.5;x<8;x+=1)line([x,y,0],[x+1,y,1],'#9db4b1',.8);}if(v===4&&kind==='bridge'){for(let x of [.5,7.5])line([x,y,0],[x,y,2.7],'#a3b8ad',1.5);line([.3,y,2.7],[7.7,y,2.7],'#c4cdb9',2);}}if(kind==='archBridge'&&v===2){for(let y of [.5,7.5])for(let x of [2,4,6])line([x,y,.1],[x,y,Math.sin(x/8*Math.PI)*2.5],'#a2b9b3',1);}if(kind==='suspensionBridge'&&v===3){for(let x of [1.2,6.8]){line([x,.5,4],[x,7.5,4],'#a9c2c1',1.8);line([x,.5,2],[x,7.5,4],'#8babae',.9);line([x,7.5,2],[x,.5,4],'#8babae',.9);}}if(v===0&&kind==='bridge')for(let x=0;x<8;x+=.5)line([x,.7,.01],[x,7.3,.01],'#958366',.6);if(v===4&&kind==='bridge')rect(.1,.2,7.8,7.6,2.75,'#bdc9b2');}
+ else if(kind==='smallBoat'){
+  const nose=6.7+v*.2;poly([[1,2.7,.1],[5.7,2.7,.1],[nose,4,.1],[5.7,5.3,.1],[1,5.3,.1]],'#e3ded0');poly([[1,5.3,.1],[5.7,5.3,.1],[nose,4,.1],[5.7,5.3,-.4],[1.2,5.3,-.4]],'#668f9c');
+  for(let n=0;n<2+(v%2);n++)box(1.7+n*(1.4-v*.08),2.9,.45,2.2,.1,.4,'#a7865f','#7f8980','#c6b492');
+  if(v===1){for(const x of [1.4,4.8])line([x,3,.1],[x,3,1.8],'#849f9c',.8);rect(1.2,2.7,3.8,2.6,1.8,'#d9d2ac');}
+  if(v===2)building(1.3,3,2.4,2,1.2,4);
+  if(v===3)poly([[4.8,2.9,.3],[5.2,2.9,1.2],[5.2,5.1,1.2],[4.8,5.1,.3]],'#a1c8cc');
+  if(v===4)box(1.1,2.9,1.1,2.2,.1,.7,'#c7c4a4');
+ }
  else if(BOAT_TYPES.includes(kind)){
   const hull=(cy,width)=>{const stern=v===1?.4:.2,nose=v===3?7.3:7.8;poly([[stern,cy-width*.5,.1],[6.3,cy-width*.5,.1],[nose,cy,.1],[6.3,cy+width*.5,.1],[stern,cy+width*.5,.1]],kind==='wasteBoat'?'#709382':'#b9cec8');poly([[stern,cy+width*.5,.1],[6.3,cy+width*.5,.1],[nose,cy,.1],[6.5,cy+width*.5,-.35],[stern+.3,cy+width*.5,-.35]],kind==='cargoBoat'?'#6c939b':'#6d989f');};if(kind==='catamaran'){hull(2.7,1.25+(v===3?.2:0));hull(5.3,1.25+(v===3?.2:0));rect(1,2.6,5.7,2.8,.2,'#d7dfcd');}else hull(4,3.4+(v===1?.5:0));
   if(kind==='cargoBoat'||kind==='wasteBoat'){const cargo=kind==='wasteBoat'?'#91a77e':'#b59970';if(v===0||v===4){for(let n=0;n<2+(v===4?1:0);n++)box(2+n*1.35,2.6,1.1,2.6,.15,1.1,cargo,'#7f9a86','#b8c3a2');}if(v===1){box(2,2.4,3.8,3.2,.1,.35,'#9caf9b');rect(2.2,2.6,3.4,2.8,.46,'#9d9573');}if(v===2)box(2,2.6,4,2.8,.15,1.7,'#c3d1c5','#a4bdbc','#dce2d2');if(v===3){box(2,2.6,3.7,2.8,.15,.9,cargo);line([5.8,4,.4],[5.8,4,2.8],'#c8b16a',1.5);line([5.8,4,2.8],[3.6,4,3],'#c8b16a',1.4);line([3.6,4,3],[3.6,4,1.4],'#859c8f',.7);}building(.6,3,.95,2,1.25,4);}
