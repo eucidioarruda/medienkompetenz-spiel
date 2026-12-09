@@ -13,7 +13,7 @@ test('connecting electricity releases every visible type regardless of populatio
 });
 test('all three passenger boats have exact requested base capacities and sail real water routes',()=>{
  const {s,put}=river();for(const [kind,y,capacity]of [['smallBoat',30,10],['catamaran',31,100],['ferry',32,400]] as [Kind,number,number][]){put(kind,62,y);assert.equal(passengerBoatCapacity(kind),capacity);}
- const boats=boatRoutes(s);assert.equal(boats.length,3);for(const b of boats){assert.ok(b.route.length>2);for(const p of b.route)assert.equal(terrainAt(s,p.x,p.y),'water');}
+ const destination=put('harbor',57,50);put('road',57,52);destination.legacyPowered=true;const boats=boatRoutes(s);assert.equal(boats.length,3);for(const b of boats){assert.ok(b.route.length>2);for(const p of b.route)assert.equal(terrainAt(s,p.x,p.y),'water');}
  put('villa',54,33).residents=300;put('villa',50,33).residents=300;put('villa',46,33).residents=300;put('house',42,33).residents=40;
  const a=statistics(s);a.population=10000;advanceWaste(s,a);assert.equal(s.lastBoatPassengers,510);assert.ok(parseCity(s));
 });

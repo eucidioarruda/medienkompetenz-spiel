@@ -1,6 +1,6 @@
 import {withCityAnalysis,reuseCityAnalysis} from './city-analysis';
 import {starterRoadCells} from './start-map';
-import {planAvenue,commitAvenue} from './avenues';
+import {planAvenue,commitAvenue,avenueTapRotation} from './avenues';
 import {terrainAt,shore,BRIDGES,BOATS,type Terrain} from './terrain';
 export {terrainAt} from './terrain';
 export type Definition={name:string;category:string;icon:string;w:number;h:number;cost:number;population:number;unlock:number;power:number;output:number;jobs:number;qualified:number;upkeep:number};
@@ -103,7 +103,7 @@ export function changeBuildingDesign(s:City,id:string,design:number):string|null
  if(design===0)delete o.design;else o.design=design;
  return null;
 }
-export function construct(s:City,k:Kind,x:number,y:number,r=0,design=0){if(!Number.isInteger(design)||design<0||design>4)return{error:'Wähle eine gültige Bauform.'};const error=placement(s,k,x,y,r);if(error)return{error};s.objects.push({id:crypto.randomUUID(),kind:k,x,y,rotation:r as 0|1|2|3,facing:r,autoFacing:true,residents:0,born:s.tick,quality:0,stage:isResidential(k)?0:2,basePopulation:Math.max(80,localPopulation(s,{x,y})),capacityScale:1,visualVariant:0,...(design?{design}:{})});invalidateTopology(s);orientHomes(s);s.money-=CATALOG[k].cost;s.built++;let reward=0;if(s.built%5===0){reward=60;s.points+=reward;s.stars++;}return{reward};}
+export function construct(s:City,k:Kind,x:number,y:number,r=0,design=0){if(k==='avenue')r=avenueTapRotation(s,x,y,r);if(!Number.isInteger(design)||design<0||design>4)return{error:'Wähle eine gültige Bauform.'};const error=placement(s,k,x,y,r);if(error)return{error};s.objects.push({id:crypto.randomUUID(),kind:k,x,y,rotation:r as 0|1|2|3,facing:r,autoFacing:true,residents:0,born:s.tick,quality:0,stage:isResidential(k)?0:2,basePopulation:Math.max(80,localPopulation(s,{x,y})),capacityScale:1,visualVariant:0,...(design?{design}:{})});invalidateTopology(s);orientHomes(s);s.money-=CATALOG[k].cost;s.built++;let reward=0;if(s.built%5===0){reward=60;s.points+=reward;s.stars++;}return{reward};}
 export function demolish(s:City,id:string){const o=s.objects.find(o=>o.id===id);if(!o)return null;const loss=isHouse(o)?Math.min(s.points,100):Math.min(s.points,10);s.points-=loss;s.objects=s.objects.filter(o=>o.id!==id);invalidateTopology(s);if(s.fireId===id)s.fireId=null;orientHomes(s);return{loss,object:o};}
 export function relocate(s:City,id:string,x:number,y:number){const o=s.objects.find(o=>o.id===id);if(!o)return 'Kein Gebäude gewählt.';const error=placement(s,o.kind,x,y,o.rotation,id);if(error)return error;o.x=x;o.y=y;invalidateTopology(s);orientHomes(s);return null;}
 export function adjacent(a:Pick<Item,'kind'|'x'|'y'|'rotation'|'legacySize'|'avenueCorner'>,b:{x:number;y:number},distance=1){return footprint(a).some(c=>Math.abs(c.x-b.x)+Math.abs(c.y-b.y)<=distance);}
@@ -359,16 +359,28 @@ export function wasteMetrics(s:City,a?:ReturnType<typeof statistics>){
 }
 export const PASSENGER_BOATS:Partial<Record<Kind,number>>={smallBoat:10,catamaran:100,ferry:400};
 export function passengerBoatCapacity(kind:Kind,scale=1){return Math.round((PASSENGER_BOATS[kind]||0)*scale);}
-export function advanceWaste(s:City,a:ReturnType<typeof statistics>){const w=wasteMetrics(s,a),boats=boatRoutes(s),food=boats.filter(b=>b.kind==='cargoBoat').reduce((n,b)=>n+20*b.scale,0),removed=boats.filter(b=>b.kind==='wasteBoat').reduce((n,b)=>n+40*b.scale,0),recovered=Math.min(w.glass+Math.ceil(a.population/200),w.glassCapacity);s.waste=Math.min(10000000,Math.max(0,w.waste+w.produced-w.collection-removed));s.glass=Math.max(0,w.glass+Math.ceil(a.population/200)-recovered);s.recycled=Math.min(10000000,w.recycled+recovered);s.money=Math.min(9999999,s.money+Math.floor(recovered/4));s.food=Math.min(99999,s.food+food);s.lastBoatPassengers=Math.min(Math.ceil(a.population*.15),boats.reduce((n,b)=>n+passengerBoatCapacity(b.kind,b.scale),0));}
-export function boatRoutes(s:City):{route:ServicePoint[];kind:Kind;scale:number;design?:number}[]{
- const harbors=s.objects.filter(o=>o.kind==='harbor'&&!o.damage&&roadAccess(s,o)&&powerAllocation(s).has(o.id));if(!harbors.length)return[];
- const result:{route:ServicePoint[];kind:Kind;scale:number;design?:number}[]=[];
- const launch=(o:Item)=>footprint(o).flatMap(p=>[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>({x:p.x+dx,y:p.y+dy}))).find(p=>p.x>=0&&p.y>=0&&p.x<s.size&&p.y<s.size&&terrainAt(s,p.x,p.y)==='water'&&!at(s,p.x,p.y));
+export function advanceWaste(s:City,a:ReturnType<typeof statistics>){const w=wasteMetrics(s,a),boats=boatRoutes(s),food=boats.filter(b=>b.kind==='cargoBoat').reduce((n,b)=>n+20*b.scale,0),removed=boats.filter(b=>b.kind==='wasteBoat').reduce((n,b)=>n+40*b.scale,0),recovered=Math.min(w.glass+Math.ceil(a.population/200),w.glassCapacity);s.waste=Math.min(10000000,Math.max(0,w.waste+w.produced-w.collection-removed));s.glass=Math.max(0,w.glass+Math.ceil(a.population/200)-recovered);s.recycled=Math.min(10000000,w.recycled+recovered);s.money=Math.min(9999999,s.money+Math.floor(recovered/4));s.food=Math.min(99999,s.food+food);s.lastBoatPassengers=Math.min(Math.max(0,Math.ceil(a.population*.15)-s.lastBusPassengers-s.lastTramPassengers-(s.lastTrainPassengers||0)),boats.filter(b=>b.portIds.length>1).reduce((n,b)=>n+passengerBoatCapacity(b.kind,b.scale),0));s.passengers=Math.min(10000000,s.passengers+s.lastBoatPassengers);}
+export type BoatRoute={id:string;route:ServicePoint[];kind:Kind;scale:number;design?:number;portIds:string[];docks:{water:GridPoint;land:GridPoint}[]};
+export function boatRoutes(s:City):BoatRoute[]{
+ const live=powerAllocation(s),harbors=s.objects.filter(o=>o.kind==='harbor'&&!o.damage&&roadAccess(s,o)&&live.has(o.id));if(!harbors.length)return[];
+ const occupied=new Set(s.objects.filter(o=>!BOATS.includes(o.kind)&&!BRIDGES.includes(o.kind)&&!['powerLine','waterPipe','tramTrack','rail'].includes(o.kind)).flatMap(o=>footprint(o).map(p=>`${p.x},${p.y}`)));
+ const navigable=(p:GridPoint)=>p.x>=0&&p.y>=0&&p.x<s.size&&p.y<s.size&&terrainAt(s,p.x,p.y)==='water'&&!occupied.has(`${p.x},${p.y}`);
+ const docks=harbors.flatMap(o=>{for(const land of footprint(o))for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const water={x:land.x+dx,y:land.y+dy};if(navigable(water))return[{id:o.id,land,water}];}return[];});
+ const paths=new Map<string,Map<string,GridPoint[]>>();
+ const reachable=(dock:typeof docks[number])=>{if(paths.has(dock.id))return paths.get(dock.id)!;
+  const start=dock.water,queue=[start],parents=new Map<string,GridPoint|null>([[`${start.x},${start.y}`,null]]);
+  for(let i=0;i<queue.length;i++){const p=queue[i];for(const [dx,dy]of [[1,0],[0,1],[-1,0],[0,-1]]){const next={x:p.x+dx,y:p.y+dy},key=`${next.x},${next.y}`;if(!navigable(next)||parents.has(key))continue;parents.set(key,p);queue.push(next);}}
+  const routeTo=(target:GridPoint)=>{const route:GridPoint[]=[];let cursor:GridPoint|null=target;while(cursor){route.push({...cursor});cursor=parents.get(`${cursor.x},${cursor.y}`)||null;}return route.reverse();};
+  const found=new Map<string,GridPoint[]>();for(const target of docks)if(target.id!==dock.id&&parents.has(`${target.water.x},${target.water.y}`))found.set(target.id,routeTo(target.water));
+  const excursion=queue.find(p=>Math.hypot(p.x-start.x,p.y-start.y)>=12);if(excursion)found.set('',routeTo(excursion));paths.set(dock.id,found);return found;
+ };
+ const departures=new Map<string,number>(),result:BoatRoute[]=[];
  for(const boat of s.objects.filter(o=>BOATS.includes(o.kind)&&!o.damage)){
-  const harbor=[...harbors].sort((a,b)=>Math.hypot(a.x-boat.x,a.y-boat.y)-Math.hypot(b.x-boat.x,b.y-boat.y))[0],start=launch(harbor);if(!start)continue;
-  const destinations=harbors.filter(o=>o.id!==harbor.id).map(launch).filter(Boolean) as GridPoint[],queue=[start],parents=new Map<string,GridPoint|null>([[`${start.x},${start.y}`,null]]);let target:GridPoint|undefined;
-  for(let i=0;i<queue.length&&i<5000;i++){const p=queue[i];if(destinations.some(d=>d.x===p.x&&d.y===p.y)){target=p;break;}if(!destinations.length&&Math.hypot(p.x-start.x,p.y-start.y)>=12){target=p;break;}for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){const next={x:p.x+dx,y:p.y+dy},key=`${next.x},${next.y}`;if(next.x<0||next.y<0||next.x>=s.size||next.y>=s.size||parents.has(key)||terrainAt(s,next.x,next.y)!=='water')continue;parents.set(key,p);queue.push(next);}}
-  if(!target)continue;const route:ServicePoint[]=[];let cursor:GridPoint|null=target;while(cursor){route.unshift({...cursor});cursor=parents.get(`${cursor.x},${cursor.y}`)||null;}route[0].dwell=3;route[route.length-1].dwell=3;result.push({kind:boat.kind,scale:buildingScale(boat),...(boat.design?{design:boat.design}:{}),route:[...route,...route.slice(0,-1).reverse()]});
+  const origin=[...docks].sort((a,b)=>Math.hypot(a.water.x-boat.x,a.water.y-boat.y)-Math.hypot(b.water.x-boat.x,b.water.y-boat.y))[0];if(!origin)continue;
+  const routes=reachable(origin),targets=docks.filter(d=>routes.has(d.id)).sort((a,b)=>routes.get(a.id)!.length-routes.get(b.id)!.length),slot=departures.get(origin.id)||0;departures.set(origin.id,slot+1);
+  const destination=targets.length?targets[slot%targets.length]:undefined,path=routes.get(destination?.id||'');if(!path||path.length<2)continue;
+  const forward:ServicePoint[]=path.map(p=>({...p}));forward[0].dwell=4;forward[forward.length-1].dwell=4;
+  result.push({id:boat.id,kind:boat.kind,scale:buildingScale(boat),...(boat.design?{design:boat.design}:{}),portIds:destination?[origin.id,destination.id]:[origin.id],docks:[origin,...(destination?[destination]:[])].map(d=>({water:d.water,land:d.land})),route:[...forward,...path.slice(0,-1).reverse().map(p=>({...p}))]});
  }
  return result;
 }

@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {freshCity,construct,boatRoutes,advanceWaste,statistics,terrainAt,parseCity,type Kind} from '../src/city';
+import {boatJourney} from '../src/shipping';
+function river(){const s=freshCity('river');s.objects=[];s.money=100000;s.guideComplete=true;
+ const put=(kind:Kind,x:number,y:number)=>{const r=construct(s,kind,x,y);assert.equal(r.error,undefined,r.error);return s.objects.at(-1)!;};
+ const port=(y:number)=>{const o=put('harbor',57,y);put('road',57,y+2);o.legacyPowered=true;return o;};
+ put('solar',52,30);const origin=port(30),boat=put('ferry',62,30);return{s,put,port,origin,boat};}
+test('one port has visible excursions but never invents passenger trips',()=>{const {s}=river(),routes=boatRoutes(s);assert.equal(routes.length,1);assert.equal(routes[0].portIds.length,1);assert.equal(boatJourney(routes[0],8)!.capacity,0);const a=statistics(s);a.population=10000;advanceWaste(s,a);assert.equal(s.lastBoatPassengers,0);assert.equal(s.passengers,0);});
+test('ships travel through water, pause at both ports, return and keep saves untouched',()=>{
+ const {s,port,boat,origin}=river(),destination=port(50),before=structuredClone(s),routes=boatRoutes(s);assert.deepEqual(s,before);assert.equal(routes[0].id,boat.id);assert.deepEqual(routes[0].portIds,[origin.id,destination.id]);
+ const route=routes[0],depart=boatJourney(route,0)!;assert.ok(depart.stopped);assert.deepEqual(depart.dock,route.docks[0]);assert.equal(depart.capacity,400);
+ const samples=Array.from({length:130},(_,i)=>boatJourney(route,i*.5)!);assert.ok(samples.some(a=>!a.stopped));assert.ok(samples.some(a=>a.stopped&&a.dock?.water.y===route.docks[1].water.y));assert.ok(samples.some(a=>a.dy<0));
+ for(const a of samples)assert.equal(terrainAt(s,Math.floor(a.x+.5),Math.floor(a.y+.5)),'water');assert.deepEqual(parseCity(s)!.objects,before.objects.map(o=>({...o,quality:o.quality??1,stage:o.stage??2})));
+});
+test('several ships serve different reachable ports and retain individual identities',()=>{const {s,port,put}=river();port(50);port(70);put('catamaran',62,31);put('smallBoat',62,32);const routes=boatRoutes(s);assert.equal(routes.length,3);assert.equal(new Set(routes.map(b=>b.id)).size,3);assert.equal(new Set(routes.map(b=>b.portIds[1])).size,2);const a=boatJourney(routes[0],12,0)!,b=boatJourney(routes[0],12,1)!;assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>2);});
+test('passenger service requires two operational ports on the same water network',()=>{const {s,port}=river(),destination=port(50);destination.damage='ruins';assert.ok(boatRoutes(s).every(b=>b.portIds.length===1));delete destination.damage;s.terrainMask=Array.from({length:s.size*s.size},(_,i)=>Math.floor(i/s.size)===42?'0':terrainAt(s,i%s.size,Math.floor(i/s.size))==='water'?'1':'0').join('');assert.ok(boatRoutes(s).every(b=>b.portIds.length===1));});
+test('boat transport uses remaining demand and contributes once to the cumulative total',()=>{const {s,port,put}=river();port(50);put('smallBoat',62,31);put('catamaran',62,32);s.lastBusPassengers=100;s.lastTramPassengers=100;s.lastTrainPassengers=100;const a=statistics(s);a.population=4000;advanceWaste(s,a);assert.equal(s.lastBoatPassengers,300);assert.equal(s.passengers,300);s.lastBusPassengers=600;s.lastTramPassengers=0;s.lastTrainPassengers=0;advanceWaste(s,a);assert.equal(s.lastBoatPassengers,0);assert.equal(s.passengers,300);});
