@@ -11,9 +11,9 @@ function town(){const s=freshCity();s.objects=[];s.money=100000;s.maxPopulation=
 }
 test('one depot serves western and eastern neighborhoods on different local lines with every stop covered',()=>{
  const {s,depot,stops}=town(),before=JSON.stringify(s),capacity=transport(s).busCapacity,lines=neighborhoodTransitLines(s,networks(s)[0],'bus');
- assert.equal(lines.length,2);assert.ok(lines.every(l=>l.depotId===depot.id&&l.vehicles>=1));
+ assert.equal(lines.filter(l=>l.scope!=='regional').length,2);assert.ok(lines.some(l=>l.scope==='regional'));assert.ok(lines.every(l=>l.depotId===depot.id&&l.vehicles>=1));
  assert.deepEqual(new Set(lines.flatMap(l=>l.stopIds)),new Set(stops.map(o=>o.id)));
- assert.equal(new Set(lines.map(l=>JSON.stringify(l.route))).size,2);
+ assert.equal(new Set(lines.map(l=>JSON.stringify(l.route))).size,lines.length);
  const west=new Set(stops.slice(0,2).map(o=>o.id)),east=new Set(stops.slice(2).map(o=>o.id));
  assert.ok(lines.some(l=>l.stopIds.every(id=>west.has(id))));assert.ok(lines.some(l=>l.stopIds.every(id=>east.has(id))));
  assert.ok(lines.every(l=>l.route.some(p=>p.dwell===1.8)));
